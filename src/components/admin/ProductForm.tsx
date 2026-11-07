@@ -63,8 +63,8 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
         image_url: data.url,
       }))
       setPreview(data.url)
-    } catch (err: any) {
-      setError(`Erreur upload: ${err.message}`)
+    } catch (err: unknown) {
+      setError(`Erreur upload: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setUploading(false)
     }

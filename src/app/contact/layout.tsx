@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Header } from '@/components/common/Header'
 import { Navigation } from '@/components/common/Navigation'
 import { Footer } from '@/components/common/Footer'
+import { INFORMATIQUE_VISIBLE } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact & À Propos - Pick Sell',
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 const contactNavigation = [
   { label: 'Horlogerie', href: '/horlogerie' },
-  { label: 'Informatique', href: '/informatique' },
+  ...(INFORMATIQUE_VISIBLE ? [{ label: 'Informatique', href: '/informatique' }] : []),
 ]
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {

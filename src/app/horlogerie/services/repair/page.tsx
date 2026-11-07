@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/common/Icon'
 import QuoteRequestForm from '@/components/common/QuoteRequestForm'
 import type { QuoteFormConfig } from '@/lib/types'
 
@@ -41,7 +42,7 @@ export default function HorlogerieRepairPage() {
             ← Retour aux services
           </Link>
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            🔧 Réparation, Restauration &amp; Révision
+            <Icon name="wrench" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Réparation, Restauration &amp; Révision
           </h1>
           <p className="text-xl text-amber-100">
             Confiez-nous votre montre, nous en prendrons soin avec expertise et passion.
@@ -54,17 +55,17 @@ export default function HorlogerieRepairPage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             <div className="bg-amber-50 p-6 rounded-xl border border-amber-200 text-center">
-              <div className="text-3xl mb-3">⚙️</div>
+              <div className="mb-3 text-amber-700"><Icon name="gear" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">Révision complète</h3>
               <p className="text-gray-600 text-sm">Nettoyage, lubrification et réglage du mouvement</p>
             </div>
             <div className="bg-amber-50 p-6 rounded-xl border border-amber-200 text-center">
-              <div className="text-3xl mb-3">🔩</div>
+              <div className="mb-3 text-amber-700"><Icon name="nut" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">Remplacement de pièces</h3>
               <p className="text-gray-600 text-sm">Verre, couronne, joints, bracelet et autres composants</p>
             </div>
             <div className="bg-amber-50 p-6 rounded-xl border border-amber-200 text-center">
-              <div className="text-3xl mb-3">✨</div>
+              <div className="mb-3 text-amber-700"><Icon name="sparkle" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">Restauration cosmétique</h3>
               <p className="text-gray-600 text-sm">Polissage, refinition du boîtier et du bracelet</p>
             </div>

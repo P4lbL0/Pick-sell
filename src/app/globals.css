@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
+/* Le site n'a qu'un thème (pages claires, sections sombres dessinées à la main).
+   Ne pas suivre le mode sombre du téléphone : le texte hérité passait en blanc
+   sur fond blanc (descriptions des fiches produit invisibles). */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -10,13 +14,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
@@ -172,7 +169,72 @@ body {
     transform: none;
     transition: none;
   }
+
+  .anim-fade-up,
+  .anim-fade-in,
+  .anim-slide-left,
+  .anim-slide-right {
+    opacity: 1;
+    animation: none;
+  }
+
+  .anim-marquee,
+  .anim-float,
+  .anim-shimmer-text,
+  .anim-gradient-bg {
+    animation: none;
+  }
 }
+
+/* ─────────────────────────────────────────
+   VIDÉO DE LA BANNIÈRE HORLOGERIE (HeroVideo)
+   Noir tant que la vidéo charge (elle commence au noir) ;
+   image fixe de la montre éclairée si l'utilisateur réduit les animations.
+───────────────────────────────────────── */
+
+.hero-video {
+  background-color: #050505;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { background-image: url('/videos/montre-phare-paysage.jpg'); }
+}
+
+@media (prefers-reduced-motion: reduce) and (orientation: portrait) {
+  .hero-video { background-image: url('/videos/montre-phare-portrait.jpg'); }
+}
+
+/* ─────────────────────────────────────────
+   TEXTE RICHE (descriptions, blocs de contenu)
+   Pas de plugin typography : styles minimaux ici.
+───────────────────────────────────────── */
+
+.texte-riche {
+  line-height: 1.7;
+}
+
+.texte-riche.texte-brut {
+  white-space: pre-line;
+}
+
+.texte-riche > * + * {
+  margin-top: 0.9em;
+}
+
+.texte-riche ul,
+.texte-riche ol {
+  padding-left: 1.4em;
+}
+
+.texte-riche ul { list-style: disc; }
+.texte-riche ol { list-style: decimal; }
+.texte-riche li + li { margin-top: 0.3em; }
+.texte-riche strong, .texte-riche b { font-weight: 700; }
+.texte-riche a { text-decoration: underline; text-underline-offset: 2px; }
+.texte-riche h2, .texte-riche h3 { font-weight: 700; font-size: 1.15em; }
 
 /* ─────────────────────────────────────────
    GLASS / CARD UTILITIES

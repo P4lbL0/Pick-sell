@@ -17,6 +17,9 @@ export const UNIVERSES = {
   },
 }
 
+/** Image affichée quand un produit n'a pas de photo (fichier dans public/). */
+export const PLACEHOLDER_IMAGE = '/images/placeholder.jpg'
+
 export const CATEGORIES = {
   horlogerie: [
     { id: 'seiko-mod', label: 'Seiko Mod', slug: 'seiko-mod' },

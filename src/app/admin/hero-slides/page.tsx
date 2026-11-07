@@ -71,7 +71,7 @@ export default function HeroSlidesPage() {
   return (
     <div className="admin-page">
       <div className="page-header">
-        <h1>Gestion des bannières d'accueil</h1>
+        <h1>Gestion des bannières d&apos;accueil</h1>
       </div>
 
       {/* Onglets par thème */}

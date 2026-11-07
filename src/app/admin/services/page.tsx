@@ -66,7 +66,7 @@ export default function ServicesPage() {
       <div className="filters">
         <select 
           value={filterUniverse}
-          onChange={(e) => setFilterUniverse(e.target.value as any)}
+          onChange={(e) => setFilterUniverse(e.target.value as typeof filterUniverse)}
           className="filter-select"
         >
           <option value="all">Tous les univers</option>

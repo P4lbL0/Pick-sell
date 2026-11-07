@@ -3,16 +3,17 @@
 import { useState, useMemo } from 'react'
 import { Product } from '@/lib/types'
 import { ProductCard } from './ProductCard'
+import { Icon, type IconName } from './Icon'
 
 const SECTIONS = {
   horlogerie: [
-    { id: 'seiko-mod',    label: 'Seiko MOD',           emoji: '⌚', desc: 'Modifications exclusives de montres Seiko — chaque pièce est unique',    badge: 'Collection phare', accent: 'text-amber-600' },
-    { id: 'diverse',      label: 'Montres Diverses',     emoji: '🕰️', desc: 'Montres vintage et reconditionnées sélectionnées avec soin',            badge: 'Collection',       accent: 'text-gray-600'  },
-    { id: 'accessories',  label: 'Accessoires Horlogers', emoji: '🧰', desc: 'Bracelets, outils et accessoires pour passionnés',                      badge: 'Accessoires',      accent: 'text-gray-500'  },
+    { id: 'seiko-mod',    label: 'Seiko MOD',           icon: 'watch' as IconName, desc: 'Modifications exclusives de montres Seiko — chaque pièce est unique',    badge: 'Collection phare', accent: 'text-amber-600' },
+    { id: 'diverse',      label: 'Montres Diverses',     icon: 'clock' as IconName, desc: 'Montres vintage et reconditionnées sélectionnées avec soin',            badge: 'Collection',       accent: 'text-gray-600'  },
+    { id: 'accessories',  label: 'Accessoires Horlogers', icon: 'box' as IconName, desc: 'Bracelets, outils et accessoires pour passionnés',                      badge: 'Accessoires',      accent: 'text-gray-500'  },
   ],
   informatique: [
-    { id: 'computer',            label: 'Ordinateurs',             emoji: '💻', desc: 'Portables et tours reconditionnés, tous testés et garantis', badge: 'Collection',  accent: 'text-blue-600' },
-    { id: 'computer-accessories', label: 'Accessoires Informatique', emoji: '🖱️', desc: 'Claviers, souris, câbles et périphériques',                badge: 'Accessoires', accent: 'text-gray-600' },
+    { id: 'computer',            label: 'Ordinateurs',             icon: 'laptop' as IconName, desc: 'Portables et tours reconditionnés, tous testés et garantis', badge: 'Collection',  accent: 'text-blue-600' },
+    { id: 'computer-accessories', label: 'Accessoires Informatique', icon: 'mouse' as IconName, desc: 'Claviers, souris, câbles et périphériques',                badge: 'Accessoires', accent: 'text-gray-600' },
   ],
 }
 
@@ -59,9 +60,9 @@ function SectionProducts({
         <div className="mt-4 text-center">
           <button
             onClick={() => setShowAll(false)}
-            className="text-sm text-gray-400 hover:text-gray-600 underline"
+            className="text-sm text-gray-500 hover:text-gray-700 underline"
           >
-            ↑ Réduire
+            Réduire
           </button>
         </div>
       )}
@@ -106,21 +107,24 @@ export function FilteredProducts({ products, universe }: FilteredProductsProps) 
       <div className="mb-12">
         <div className="relative max-w-lg">
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
-            🔍
+            <Icon name="search" />
           </span>
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Recherche dans tous les produits..."
+            aria-label="Rechercher un produit"
             className={`w-full pl-11 pr-10 py-3.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 ${ringClass} bg-white text-gray-900 shadow-sm text-base`}
           />
           {search && (
             <button
+              type="button"
               onClick={() => setSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-lg"
+              aria-label="Effacer la recherche"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100"
             >
-              ✕
+              <Icon name="x" className="w-4 h-4" />
             </button>
           )}
         </div>
@@ -134,13 +138,13 @@ export function FilteredProducts({ products, universe }: FilteredProductsProps) 
       {/* Sections */}
       {filteredSections.length === 0 ? (
         <div className="py-16 text-center bg-gray-50 rounded-2xl border border-gray-100">
-          <div className="text-4xl mb-3">🔍</div>
+          <div className="mb-3 flex justify-center text-gray-400"><Icon name="search" className="w-10 h-10" /></div>
           <p className="text-gray-500 font-medium">
             Aucun produit trouvé pour &ldquo;{search}&rdquo;
           </p>
           <button
             onClick={() => setSearch('')}
-            className="mt-3 text-sm text-gray-400 underline"
+            className="mt-3 text-sm text-gray-500 underline"
           >
             Effacer la recherche
           </button>
@@ -153,8 +157,8 @@ export function FilteredProducts({ products, universe }: FilteredProductsProps) 
                 <p className={`text-sm font-semibold uppercase tracking-widest mb-1 ${section.accent}`}>
                   {section.badge}
                 </p>
-                <h3 className="text-2xl md:text-3xl font-black text-gray-900">
-                  {section.emoji} {section.label}
+                <h3 className="text-2xl md:text-3xl font-black text-gray-900 flex items-center gap-2.5">
+                  <Icon name={section.icon} className={`w-7 h-7 ${section.accent}`} /> {section.label}
                 </h3>
                 {!isSearching && (
                   <p className="text-gray-500 mt-1 text-sm max-w-lg">{section.desc}</p>

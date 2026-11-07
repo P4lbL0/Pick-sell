@@ -115,7 +115,7 @@ export default function ContentForm({ content, onClose }: ContentFormProps) {
           </h3>
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 8, padding: '10px 14px', marginBottom: '1rem' }}>
             <p style={{ fontSize: '0.8rem', color: '#166534', margin: 0, fontWeight: 600 }}>
-              Ce fond s'affiche derrière le texte de ce bloc sur la page du site (ex : section "Notre Concept" en Horlogerie).
+              Ce fond s&apos;affiche derrière le texte de ce bloc sur la page du site (ex : section &quot;Notre Concept&quot; en Horlogerie).
             </p>
           </div>
 

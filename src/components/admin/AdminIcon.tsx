@@ -17,6 +17,16 @@ const PATHS = {
   chevronUp: 'M6 15l6-6 6 6',
   pencil: 'M17 3l4 4L8 20H4v-4zM14 6l4 4',
   cube: 'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  key: 'M15.5 8.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zM9.5 11 3 17.5V21h3.5v-2H9v-2.5h2.5L13 15',
+  check: 'M20 6 9 17l-5-5',
+  reply: 'M9 17l-5-5 5-5M4 12h11a5 5 0 0 1 5 5v2',
+  watch: 'M12 8v4l2 2M9 3h6l1 4H8zM9 21h6l1-4H8zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z',
+  laptop: 'M4 5h16v11H4zM2 19h20',
+  external: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  users: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1.5a3.5 3.5 0 0 0-2.5-3.4M15.5 4.2a3.5 3.5 0 0 1 0 6.6',
+  euro: 'M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10',
+  refresh: 'M20 11a8 8 0 0 0-14.9-3.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.9 3.5L20 15M20 20v-5h-5',
 } as const
 
 export type AdminIconName = keyof typeof PATHS

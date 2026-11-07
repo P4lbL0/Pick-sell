@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { HeroSlide } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface HeroSlideTableProps {
   slides: HeroSlide[]
@@ -49,14 +50,14 @@ export default function HeroSlideTable({ slides, onEdit, onDelete }: HeroSlideTa
                   onClick={() => onEdit(slide)}
                   title="Éditer"
                 >
-                  ✏️
+                  <AdminIcon name="pencil" className="btn-svg" />
                 </button>
                 <button
                   className="btn-icon delete"
                   onClick={() => onDelete(slide.id)}
                   title="Supprimer"
                 >
-                  🗑️
+                  <AdminIcon name="trash" className="btn-svg" />
                 </button>
               </td>
             </tr>

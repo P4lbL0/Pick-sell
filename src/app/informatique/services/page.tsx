@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/common/Icon'
 
 export default function InformatiqueServicesPage() {
   return (
@@ -25,7 +26,7 @@ export default function InformatiqueServicesPage() {
           {/* Réparation */}
           <Link href="/informatique/services/repair"
             className="group bg-white p-8 rounded-2xl border border-gray-200 hover:border-blue-400 hover:shadow-lg transition">
-            <div className="text-4xl mb-4">🔧</div>
+            <div className="mb-4 text-blue-700"><Icon name="wrench" className="w-8 h-8" /></div>
             <h2 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition">
               Réparation
             </h2>
@@ -47,7 +48,7 @@ export default function InformatiqueServicesPage() {
           {/* Reprise */}
           <Link href="/informatique/services/buyback"
             className="group bg-white p-8 rounded-2xl border border-gray-200 hover:border-blue-400 hover:shadow-lg transition">
-            <div className="text-4xl mb-4">💰</div>
+            <div className="mb-4 text-blue-700"><Icon name="euro" className="w-8 h-8" /></div>
             <h2 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition">
               Reprise
             </h2>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { AdminIcon, type AdminIconName } from '@/components/admin/AdminIcon'
 
 interface StatsData {
   range_days: number
@@ -196,7 +197,7 @@ export default function StatsPage() {
     <div className="admin-page stats-page">
       <div className="page-header stats-header">
         <div>
-          <h1>📊 Statistiques & Ventes</h1>
+          <h1>Statistiques & Ventes</h1>
           <p>Suivi des visites, clics et ventes</p>
         </div>
         <div className="stats-header-actions">
@@ -211,8 +212,8 @@ export default function StatsPage() {
               </button>
             ))}
           </div>
-          <button className="btn btn-secondary btn-compact" onClick={() => fetchStats(days)} disabled={loading}>
-            {loading ? '⏳' : '🔄'}
+          <button className="btn btn-secondary btn-compact" onClick={() => fetchStats(days)} disabled={loading} aria-label="Actualiser" title="Actualiser">
+            <AdminIcon name="refresh" className={`btn-svg${loading ? ' btn-svg-spin' : ''}`} />
           </button>
           <button className="btn btn-primary btn-compact" onClick={openAddSale}>
             + Vente
@@ -232,26 +233,26 @@ export default function StatsPage() {
           <section className="stats-section">
             <h2>Vue d&apos;ensemble ({data.range_days}j)</h2>
             <div className="stats-grid">
-              <StatCard icon="👀" label="Pages vues" value={data.overview.page_views} sub="Landing + univers" />
-              <StatCard icon="🛍️" label="Fiches produit" value={data.overview.product_views} sub="Clics catalogue" />
-              <StatCard icon="🚀" label="Clics Vinted" value={data.overview.vinted_clicks} sub="Redirections" />
-              <StatCard icon="🔧" label="Clics services" value={data.overview.service_clicks} sub="Devis initiés" />
-              <StatCard icon="👥" label="Visiteurs" value={data.overview.unique_sessions} sub="Sessions uniques" />
+              <StatCard icon="eye" label="Pages vues" value={data.overview.page_views} sub="Landing + univers" />
+              <StatCard icon="box" label="Fiches produit" value={data.overview.product_views} sub="Clics catalogue" />
+              <StatCard icon="external" label="Clics Vinted" value={data.overview.vinted_clicks} sub="Redirections" />
+              <StatCard icon="wrench" label="Clics services" value={data.overview.service_clicks} sub="Devis initiés" />
+              <StatCard icon="users" label="Visiteurs" value={data.overview.unique_sessions} sub="Sessions uniques" />
             </div>
           </section>
 
           {/* ─── Ventes ─────────────────────────────────────── */}
           <section className="stats-section">
             <div className="stats-section-head">
-              <h2>💰 Suivi des ventes</h2>
+              <h2>Suivi des ventes</h2>
               <button className="btn btn-primary btn-compact" onClick={openAddSale}>
                 + Ajouter une vente
               </button>
             </div>
             <div className="stats-grid">
-              <StatCard icon="🏆" label="Ventes totales" value={fmtEur(data.sales.revenue)} sub={`${data.sales.count} vente${data.sales.count > 1 ? 's' : ''}`} highlight />
-              <StatCard icon="⌚" label="Horlogerie" value={fmtEur(data.sales.byUniverse.horlogerie.revenue)} sub={`${data.sales.byUniverse.horlogerie.count} vente${data.sales.byUniverse.horlogerie.count > 1 ? 's' : ''}`} highlight />
-              <StatCard icon="💻" label="Informatique" value={fmtEur(data.sales.byUniverse.informatique.revenue)} sub={`${data.sales.byUniverse.informatique.count} vente${data.sales.byUniverse.informatique.count > 1 ? 's' : ''}`} highlight />
+              <StatCard icon="euro" label="Ventes totales" value={fmtEur(data.sales.revenue)} sub={`${data.sales.count} vente${data.sales.count > 1 ? 's' : ''}`} highlight />
+              <StatCard icon="watch" label="Horlogerie" value={fmtEur(data.sales.byUniverse.horlogerie.revenue)} sub={`${data.sales.byUniverse.horlogerie.count} vente${data.sales.byUniverse.horlogerie.count > 1 ? 's' : ''}`} highlight />
+              <StatCard icon="laptop" label="Informatique" value={fmtEur(data.sales.byUniverse.informatique.revenue)} sub={`${data.sales.byUniverse.informatique.count} vente${data.sales.byUniverse.informatique.count > 1 ? 's' : ''}`} highlight />
             </div>
 
             <div style={{ marginTop: 16 }}>
@@ -278,7 +279,7 @@ export default function StatsPage() {
                           <td className="product-title">{s.title}</td>
                           <td>
                             <span className={`badge badge-${s.universe}`}>
-                              {s.universe === 'horlogerie' ? '⌚' : '💻'} {s.universe}
+                              {s.universe}
                             </span>
                           </td>
                           <td>{s.sold_channel ?? '—'}</td>
@@ -295,7 +296,7 @@ export default function StatsPage() {
 
           {/* ─── Timeline ───────────────────────────────────── */}
           <section className="stats-section">
-            <h2>📈 Activité sur {data.range_days} jours</h2>
+            <h2>Activité sur {data.range_days} jours</h2>
             <div className="timeline-card">
               <div className="timeline-chart">
                 <div className="timeline-yaxis">
@@ -355,7 +356,7 @@ export default function StatsPage() {
 
           {/* ─── Top Produits ────────────────────────────────── */}
           <section className="stats-section">
-            <h2>🏆 Top produits consultés</h2>
+            <h2>Top produits consultés</h2>
             {data.topProducts.length === 0 ? (
               <div className="info-box">Aucun produit consulté sur cette période.</div>
             ) : (
@@ -377,7 +378,7 @@ export default function StatsPage() {
                         <td className="product-title">{p.title}</td>
                         <td>
                           <span className={`badge badge-${p.universe}`}>
-                            {p.universe === 'horlogerie' ? '⌚' : '💻'}
+                            
                           </span>
                         </td>
                         <td>{p.views}</td>
@@ -408,12 +409,12 @@ export default function StatsPage() {
                 const b = data.byUniverse[u]
                 return (
                   <div key={u} className="universe-card">
-                    <h3>{u === 'horlogerie' ? '⌚ Horlogerie' : '💻 Informatique'}</h3>
+                    <h3>{u === 'horlogerie' ? 'Horlogerie' : 'Informatique'}</h3>
                     <ul>
-                      <li>👀 Pages vues : <strong>{b.page_views}</strong></li>
-                      <li>🛍️ Fiches produit : <strong>{b.product_views}</strong></li>
-                      <li>🚀 Clics Vinted : <strong>{b.vinted_clicks}</strong></li>
-                      <li>🔧 Clics service : <strong>{b.service_clicks}</strong></li>
+                      <li>Pages vues : <strong>{b.page_views}</strong></li>
+                      <li>Fiches produit : <strong>{b.product_views}</strong></li>
+                      <li>Clics Vinted : <strong>{b.vinted_clicks}</strong></li>
+                      <li>Clics service : <strong>{b.service_clicks}</strong></li>
                     </ul>
                   </div>
                 )
@@ -423,7 +424,7 @@ export default function StatsPage() {
 
           {/* ─── Events récents ─────────────────────────────── */}
           <section className="stats-section">
-            <h2>🕓 Derniers événements</h2>
+            <h2>Derniers événements</h2>
             {data.recentEvents.length === 0 ? (
               <div className="info-box">Aucun événement.</div>
             ) : (
@@ -471,7 +472,7 @@ export default function StatsPage() {
             onClick={e => e.stopPropagation()}
             className="stats-modal"
           >
-            <h3>💸 Ajouter une vente</h3>
+            <h3>Ajouter une vente</h3>
             <p className="stats-modal-hint">
               Sélectionne un produit en base, choisis la date (même ancienne) et le prix réel de vente.
             </p>
@@ -501,7 +502,7 @@ export default function StatsPage() {
                   <option value="">— Choisir un produit —</option>
                   {filteredProducts.map(p => (
                     <option key={p.id} value={String(p.id)}>
-                      {p.universe === 'horlogerie' ? '⌚' : '💻'} {p.title} — {fmtEur(Number(p.price))}
+                      {p.title} — {fmtEur(Number(p.price))}
                       {p.sold_at ? ' (déjà vendu)' : ''}
                     </option>
                   ))}
@@ -562,10 +563,10 @@ export default function StatsPage() {
   )
 }
 
-function StatCard({ icon, label, value, sub, highlight }: { icon: string; label: string; value: number | string; sub?: string; highlight?: boolean }) {
+function StatCard({ icon, label, value, sub, highlight }: { icon: AdminIconName; label: string; value: number | string; sub?: string; highlight?: boolean }) {
   return (
     <div className={`stat-card${highlight ? ' stat-card-highlight' : ''}`}>
-      <div className="stat-icon">{icon}</div>
+      <div className="stat-icon"><AdminIcon name={icon} className="" /></div>
       <div className="stat-content">
         <h3>{label}</h3>
         <p className="stat-number">{value}</p>

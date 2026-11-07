@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/common/Icon'
 import QuoteRequestForm from '@/components/common/QuoteRequestForm'
 import type { QuoteFormConfig } from '@/lib/types'
 
@@ -56,7 +57,7 @@ export default function InformatiqueRepairPage() {
           <Link href="/informatique/services" className="text-blue-300 hover:text-blue-200 mb-4 inline-block">
             ← Retour aux services
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">🔧 Réparation Informatique</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4"><Icon name="wrench" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Réparation Informatique</h1>
           <p className="text-xl text-blue-100">
             Diagnostic et réparation de tous types de matériel informatique.
           </p>
@@ -68,17 +69,17 @@ export default function InformatiqueRepairPage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">💻</div>
+              <div className="mb-3 text-blue-700"><Icon name="laptop" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">PC Portable</h3>
               <p className="text-gray-600 text-sm">Écran, clavier, batterie, charnières, carte mère</p>
             </div>
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">🖥️</div>
+              <div className="mb-3 text-blue-700"><Icon name="monitor" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">PC Bureau / Tour</h3>
               <p className="text-gray-600 text-sm">Diagnostic, upgrade, nettoyage, remplacement composants</p>
             </div>
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">⚡</div>
+              <div className="mb-3 text-blue-700"><Icon name="zap" className="w-8 h-8" /></div>
               <h3 className="font-bold text-gray-900 mb-2">Software</h3>
               <p className="text-gray-600 text-sm">Installation OS, suppression virus, récupération données</p>
             </div>

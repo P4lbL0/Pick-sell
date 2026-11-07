@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/common/Icon'
 import QuoteRequestForm from '@/components/common/QuoteRequestForm'
 import type { QuoteFormConfig } from '@/lib/types'
 
@@ -57,7 +58,7 @@ export default function InformatiqueBuybackPage() {
           <Link href="/informatique/services" className="text-blue-300 hover:text-blue-200 mb-4 inline-block">
             ← Retour aux services
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">💰 Reprise de Matériel</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4"><Icon name="euro" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Reprise de Matériel</h1>
           <p className="text-xl text-blue-100">
             Faites estimer votre ancien matériel informatique et obtenez une offre de reprise.
           </p>
@@ -70,19 +71,19 @@ export default function InformatiqueBuybackPage() {
           <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">Comment ça marche ?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">📋</div>
+              <div className="mb-3 text-blue-700"><Icon name="clipboard" className="w-8 h-8" /></div>
               <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-3 font-bold">1</div>
               <h3 className="font-bold text-gray-900 mb-2">Décrivez votre matériel</h3>
               <p className="text-gray-600 text-sm">Remplissez le formulaire avec les détails de votre appareil</p>
             </div>
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">🔍</div>
+              <div className="mb-3 text-blue-700"><Icon name="search" className="w-8 h-8" /></div>
               <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-3 font-bold">2</div>
               <h3 className="font-bold text-gray-900 mb-2">Estimation gratuite</h3>
               <p className="text-gray-600 text-sm">Nous vous envoyons une offre sous 24 à 48h</p>
             </div>
             <div className="bg-blue-50 p-6 rounded-xl border border-blue-200 text-center">
-              <div className="text-3xl mb-3">💶</div>
+              <div className="mb-3 text-blue-700"><Icon name="euro" className="w-8 h-8" /></div>
               <div className="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mx-auto mb-3 font-bold">3</div>
               <h3 className="font-bold text-gray-900 mb-2">Reprise immédiate</h3>
               <p className="text-gray-600 text-sm">Si l&apos;offre vous convient, paiement rapide et simple</p>

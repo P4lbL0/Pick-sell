@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { ContentBlock } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface ContentTableProps {
   contents: ContentBlock[]
@@ -45,14 +46,14 @@ export default function ContentTable({ contents, onEdit, onDelete }: ContentTabl
                   onClick={() => onEdit(content)}
                   title="Éditer"
                 >
-                  ✏️
+                  <AdminIcon name="pencil" className="btn-svg" />
                 </button>
                 <button
                   className="btn-icon delete"
                   onClick={() => onDelete(content.id)}
                   title="Supprimer"
                 >
-                  🗑️
+                  <AdminIcon name="trash" className="btn-svg" />
                 </button>
               </td>
             </tr>

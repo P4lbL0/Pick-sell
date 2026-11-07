@@ -1,5 +1,47 @@
 # CONTEXTE PROJET — Pick Sell
-> Fichier mis à jour à chaque modification. Dernière MAJ : 2026-09-19
+> Fichier mis à jour à chaque modification. Dernière MAJ : 2026-11-07
+
+---
+
+## 🔍 AUDIT DU 2026-11-07 (code + base + prod) — corrigé le même jour
+
+Choix validés via le questionnaire d'audit (artefact « Arbitrages Pick Sell ») :
+
+| Sujet | Décision |
+|-------|----------|
+| Vidéo | Pub de la montre phare (`render/montre/sortie/phare_v2_pub.mp4`) en **fond plein écran recadré, en boucle**, sur la **page Horlogerie seulement** |
+| Chiffres de l'accueil | **Chiffres réels** calculés depuis la base (montres en vitrine, Seiko MOD en stock, montres vendues, prix d'entrée Seiko MOD). Plus de « 50+ / 100+ / 100 % / 24 h » ni de badge « Ouvert » |
+| Informatique | **Masquée** : pages en ligne mais plus liées (accueil, contact, sitemap). Interrupteur `INFORMATIQUE_VISIBLE` dans `src/lib/site.ts` |
+| Produits vendus / stock 0 | Laissés comme avant (mélangés, « Rupture ») |
+| Grille mobile | 1 colonne (inchangé) |
+| Descriptions | Hashtags et emojis **masqués à l'affichage** (`src/lib/texte.ts`), rien ne change en base |
+| Mentions légales | **Plus tard** (infos de la boutique à fournir : statut, SIRET, adresse) |
+| Nouveaux devis / messages | **Pastille** dans l'admin (pas d'email) |
+| Nettoyage base | Fait : blocs `concept_horlogerie` / `concept_informatique` supprimés, colonne `products.vinted_link` supprimée (migration `20261107120000_nettoyage_restes.sql`) |
+
+Corrigé :
+- **Faille critique Next.js** (exécution de code à distance via l'optimiseur d'images SVG, cache ISR…) : 16.3.5 → **16.4.5**, `npm audit` à 0. `dangerouslyAllowSVG` retiré de `next.config.ts` (plus de SVG dans l'optimiseur d'images).
+- **Descriptions invisibles en mode sombre** (téléphone en thème sombre → texte blanc sur fond blanc) : le site force `color-scheme: light`. Retours à la ligne des descriptions gardés (`TexteRiche`, classe `.texte-riche` dans `globals.css`, pas de plugin typography).
+- **Image cassée** des produits sans photo (`/placeholder.jpg` inexistant) → `PLACEHOLDER_IMAGE`.
+- **Messages du formulaire Contact** : enregistrés depuis mars mais lisibles nulle part → page **`/admin/messages`** (lire, répondre par email, lu / non lu, supprimer).
+- **Mot de passe** : page **`/admin/compte`** pour le changer soi-même.
+- **SEO** : `sitemap.xml` (pages + fiches horlogerie), `robots.txt`, titre / description / photo de partage par fiche produit, données structurées Product (prix, stock), image de partage par défaut `public/og-horlogerie.jpg`, `metadataBase`.
+- **Stats** : visites de robots ignorées à l'enregistrement (`src/lib/robots-ua.ts`) et écartées dans `/admin/stats` ; lecture paginée (Supabase plafonne à 1 000 lignes) ; CA arrondi au centime.
+- Fiches produit horlogerie / informatique fusionnées dans `ProductDetail` ; catégories en français sur les cartes ; liens imbriqués dans des boutons corrigés ; contrastes relevés ; animations coupées si « réduire les animations ».
+- **Plus aucun emoji dans le code** (≈ 130 remplacés par des icônes SVG `Icon` / `AdminIcon`, ou retirés des libellés de listes).
+- `src/lib/api/client.ts` (inutilisé) supprimé. Faux bloc « Infos système » du tableau de bord retiré.
+
+Reste ouvert :
+- Mentions légales + politique de confidentialité (obligatoires, en attente des infos boutique).
+- Lint : 13 erreurs de la règle React Compiler sur le chargement des données des pages admin (`react-hooks/immutability`, `set-state-in-effect`), apparues avec eslint-config-next 16.4. Aucun effet visible ; chantier séparé.
+- Descriptions copiées d'un autre site (« achetez Montre Homme Jaguar… ») et titre en double « montre Geneva doré » : à reprendre par la boutique.
+
+### 🎬 Vidéo de la page Horlogerie
+- Fichiers : `public/videos/montre-phare-paysage.mp4` (1080×810, cadrée sur le cadran, 1,9 Mo) et `montre-phare-portrait.mp4` (720×1280, 1,5 Mo) ; images fixes `.jpg` du même nom (montre éclairée) pour « réduire les animations ».
+- Composant `src/components/common/HeroVideo.tsx` : choisit la version selon la forme de la bannière (un seul fichier téléchargé), lecture seulement si visible et onglet ouvert.
+- Affichée dans la bannière de secours de `/horlogerie` : si une bannière avec image ou vidéo est créée dans l'admin, elle passe devant.
+- **Crédit CC BY 4.0 obligatoire** (modèle de Yevhen Artamonov) en bas à droite de la bannière : à garder.
+- Refaire les fichiers depuis la vidéo source : recadrage `crop=1080:810:0:495` (paysage) / `scale=720:1280` (portrait), H.264 CRF 25-26, sans son, `+faststart`.
 
 ---
 
@@ -75,7 +117,7 @@
 ---
 
 ## 🗂️ Stack technique
-- **Framework** : Next.js 16.1.6 (App Router, Server Components, ISR)
+- **Framework** : Next.js 16.4.5 (App Router, Server Components, ISR)
 - **UI** : React 19 + Tailwind CSS v4
 - **BDD / Backend** : Supabase (PostgreSQL + Storage)
 - **Langage** : TypeScript strict
@@ -287,6 +329,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre
 | 2026-09-19 | **Configurateur 3D (démo cachée)** : page `/horlogerie/configurateur` (three.js, vue éclatée au curseur, 7 pièces, nuancier, prix en direct, incompatibilités, lien partageable), catalogue d'exemple, envoi en devis avec prix recalculé côté serveur, bloc « Montre composée » + « Voir la montre en 3D » dans l'admin Devis, emojis du tableau des demandes → SVG | `src/app/horlogerie/configurateur/page.tsx`, `src/components/configurateur/*`, `src/lib/configurateur/*`, `src/app/api/quote-requests/route.ts`, `src/components/admin/QuoteRequestTable.tsx`, `src/components/admin/AdminIcon.tsx`, `public/configurateur/montre.glb`, `public/draco/*` |
 
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
+| 2026-11-07 | **Audit + corrections** (voir « AUDIT DU 2026-11-07 ») : Next 16.4.5, vidéo de la montre phare sur Horlogerie, accueil aux chiffres réels sans l'informatique, fiches produit (mode sombre, mise en forme, SEO, fusion), sitemap / robots, pages admin Messages et Mon compte + pastilles, stats sans robots, emojis → SVG, nettoyage base | `src/app/**`, `src/components/**`, `src/lib/{site,texte,products,product-metadata,robots-ua,admin-notifications}.ts`, `public/videos/*`, `supabase/migrations/20261107120000_nettoyage_restes.sql` |
 
 ---
 

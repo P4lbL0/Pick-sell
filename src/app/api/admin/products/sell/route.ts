@@ -45,9 +45,10 @@ export async function POST(request: NextRequest) {
 
     if (error) throw error
     return NextResponse.json({ ok: true, product: data })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('[products/sell] POST error:', error)
-    const msg = error?.message || error?.hint || error?.details || error?.code || 'Erreur serveur'
+    const e = error as { message?: string; hint?: string; details?: string; code?: string } | null
+    const msg = e?.message || e?.hint || e?.details || e?.code || 'Erreur serveur'
     return NextResponse.json({ error: msg }, { status: 500 })
   }
 }

@@ -115,21 +115,17 @@ export default async function InformatiqueHome() {
 
             <div className="anim-fade-in w-20 h-px bg-gradient-to-l from-blue-500/60 to-transparent mb-8 ml-auto md:ml-auto md:mr-0 mx-auto" style={{ animationDelay: '0.35s' }} />
 
-            <p className="anim-fade-up text-blue-100/30 text-lg md:text-xl max-w-xl mb-12 mx-auto md:ml-auto md:mr-0 leading-relaxed" style={{ animationDelay: '0.4s' }}>
+            <p className="anim-fade-up text-blue-100/70 text-lg md:text-xl max-w-xl mb-12 mx-auto md:ml-auto md:mr-0 leading-relaxed" style={{ animationDelay: '0.4s' }}>
               Ordinateurs et accessoires testés, garantis. Une alternative écologique et économique sans compromis sur la performance.
             </p>
 
             <div className="anim-fade-up flex flex-col sm:flex-row gap-3 justify-center md:justify-end" style={{ animationDelay: '0.55s' }}>
-              <ServiceLink href="/informatique/services/repair" universe="informatique" serviceType="repair" className="inline-block">
-                <button className="px-7 py-3.5 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-all duration-300 shadow-lg shadow-blue-900/40 hover:shadow-blue-500/30 hover:-translate-y-0.5 flex items-center gap-2 justify-center text-base">
-                  <Icon name="wrench" /> Réparer mon PC
-                </button>
-              </ServiceLink>
-              <ServiceLink href="/informatique/services/buyback" universe="informatique" serviceType="buyback" className="inline-block">
-                <button className="px-7 py-3.5 bg-white/5 border border-blue-500/20 text-blue-100/60 font-bold rounded-xl hover:bg-white/8 hover:border-blue-400/40 hover:text-blue-100 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 justify-center text-base">
-                  <Icon name="recycle" /> Faire reprendre mon PC
-                </button>
-              </ServiceLink>
+              <ServiceLink href="/informatique/services/repair" universe="informatique" serviceType="repair" className="inline-block px-7 py-3.5 bg-blue-500 text-white font-bold rounded-xl hover:bg-blue-400 transition-all duration-300 shadow-lg shadow-blue-900/40 hover:shadow-blue-500/30 hover:-translate-y-0.5 flex items-center gap-2 justify-center text-base">
+                    <Icon name="wrench" /> Réparer mon PC
+                  </ServiceLink>
+              <ServiceLink href="/informatique/services/buyback" universe="informatique" serviceType="buyback" className="inline-block px-7 py-3.5 bg-white/5 border border-blue-500/20 text-blue-100/85 font-bold rounded-xl hover:bg-white/8 hover:border-blue-400/40 hover:text-blue-100 transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2 justify-center text-base">
+                    <Icon name="recycle" /> Faire reprendre mon PC
+                  </ServiceLink>
             </div>
 
           </div>
@@ -180,7 +176,7 @@ export default async function InformatiqueHome() {
           <ScrollReveal className="text-center mb-14">
             <p className="text-blue-500/60 text-xs font-semibold uppercase tracking-[0.2em] mb-3">Expertise</p>
             <h2 className="text-4xl md:text-5xl font-black text-white mb-3">Services Informatique</h2>
-            <p className="text-blue-100/30 text-lg max-w-xl mx-auto">Réparation, dépannage, mise à niveau et reprise</p>
+            <p className="text-blue-100/70 text-lg max-w-xl mx-auto">Réparation, dépannage, mise à niveau et reprise</p>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -197,13 +193,11 @@ export default async function InformatiqueHome() {
                   </p>
                   <div className="flex gap-2 flex-wrap mb-8">
                     {['Diagnostic', 'Écran', 'Batterie', 'OS', 'Virus', 'Données'].map(t => (
-                      <span key={t} className="px-2.5 py-1 bg-blue-500/8 text-blue-300/50 text-xs rounded-full border border-blue-500/10">{t}</span>
+                      <span key={t} className="px-2.5 py-1 bg-blue-500/8 text-blue-200/80 text-xs rounded-full border border-blue-500/10">{t}</span>
                     ))}
                   </div>
-                  <ServiceLink href="/informatique/services/repair" universe="informatique" serviceType="repair" className="inline-block">
-                    <button className="bg-blue-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-400 transition-all duration-300 text-sm shadow-lg shadow-blue-900/30">
-                      Demander un devis →
-                    </button>
+                  <ServiceLink href="/informatique/services/repair" universe="informatique" serviceType="repair" className="inline-block bg-blue-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-400 transition-all duration-300 text-sm shadow-lg shadow-blue-900/30">
+                    Demander un devis →
                   </ServiceLink>
                 </div>
               </div>
@@ -221,13 +215,11 @@ export default async function InformatiqueHome() {
                   </p>
                   <div className="flex gap-2 flex-wrap mb-8">
                     {['PC Portable', 'Tour', 'GPU', 'RAM', 'Périphériques'].map(t => (
-                      <span key={t} className="px-2.5 py-1 bg-blue-500/8 text-blue-300/50 text-xs rounded-full border border-blue-500/10">{t}</span>
+                      <span key={t} className="px-2.5 py-1 bg-blue-500/8 text-blue-200/80 text-xs rounded-full border border-blue-500/10">{t}</span>
                     ))}
                   </div>
-                  <ServiceLink href="/informatique/services/buyback" universe="informatique" serviceType="buyback" className="inline-block">
-                    <button className="bg-blue-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-400 transition-all duration-300 text-sm shadow-lg shadow-blue-900/30">
-                      Demander une estimation →
-                    </button>
+                  <ServiceLink href="/informatique/services/buyback" universe="informatique" serviceType="buyback" className="inline-block bg-blue-500 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-400 transition-all duration-300 text-sm shadow-lg shadow-blue-900/30">
+                    Demander une estimation →
                   </ServiceLink>
                 </div>
               </div>

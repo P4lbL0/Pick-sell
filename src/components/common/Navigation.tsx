@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 interface NavLink {
   label: string
@@ -22,11 +22,10 @@ const accent = {
 
 export function Navigation({ links, universe }: NavigationProps) {
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
-  const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
-
-  // Ferme le menu mobile à chaque changement de page
-  useEffect(() => { setMobileOpen(false) }, [pathname])
+  // Le menu mobile est ouvert « pour une page » : il se referme tout seul quand on change de page
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null)
+  const mobileOpen = openOnPath === pathname
 
   return (
     <>
@@ -44,7 +43,7 @@ export function Navigation({ links, universe }: NavigationProps) {
               className="px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition"
             >
               {link.label}
-              {link.submenu && <span className="ml-1">▾</span>}
+              {link.submenu && <span className="ml-1" aria-hidden="true">▾</span>}
             </Link>
 
             {/* Submenu */}
@@ -68,7 +67,7 @@ export function Navigation({ links, universe }: NavigationProps) {
       {/* Mobile : bouton */}
       <button
         type="button"
-        onClick={() => setMobileOpen(o => !o)}
+        onClick={() => setOpenOnPath(mobileOpen ? null : pathname)}
         className="md:hidden order-last ml-2 -mr-2 w-11 h-11 flex items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 transition"
         aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
         aria-expanded={mobileOpen}

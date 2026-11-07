@@ -2,6 +2,8 @@
 
 import React from 'react'
 import { Contact } from '@/lib/types'
+import { PlatformIcon, isPlatform, type Platform } from '@/components/common/PlatformIcon'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface ContactTableProps {
   contacts: Contact[]
@@ -9,13 +11,10 @@ interface ContactTableProps {
   onDelete: (id: string) => void
 }
 
-const PLATFORM_ICONS: Record<string, string> = {
-  email: '📧', whatsapp: '💬', instagram: '📷', tiktok: '🎵', vinted: '🛍️',
-}
 
 const UNIVERSE_LABELS: Record<string, { label: string; style: React.CSSProperties }> = {
-  horlogerie:   { label: '⌚ Horlogerie',   style: { background: '#fef3c7', color: '#92400e' } },
-  informatique: { label: '💻 Informatique', style: { background: '#dbeafe', color: '#1e40af' } },
+  horlogerie:   { label: 'Horlogerie',   style: { background: '#fef3c7', color: '#92400e' } },
+  informatique: { label: 'Informatique', style: { background: '#dbeafe', color: '#1e40af' } },
 }
 
 function displayUrl(platform: string, url: string): string {
@@ -44,7 +43,11 @@ export default function ContactTable({ contacts, onEdit, onDelete }: ContactTabl
             boxShadow: '0 2px 8px rgba(0,0,0,0.07)', display: 'flex',
             alignItems: 'center', gap: 16, flexWrap: 'wrap',
           }}>
-            <span style={{ fontSize: 28 }}>{PLATFORM_ICONS[contact.platform] || '🔗'}</span>
+            <span style={{ color: '#4a5568', display: 'inline-flex' }}>
+              {isPlatform(contact.platform.toLowerCase())
+                ? <PlatformIcon platform={contact.platform.toLowerCase() as Platform} className="w-7 h-7" />
+                : <AdminIcon name="external" className="w-7 h-7" />}
+            </span>
             <div style={{ flex: 1, minWidth: 120 }}>
               <div style={{ fontWeight: 700, color: '#1f2937', marginBottom: 2 }}>
                 {contact.platform.charAt(0).toUpperCase() + contact.platform.slice(1)}
@@ -61,9 +64,9 @@ export default function ContactTable({ contacts, onEdit, onDelete }: ContactTabl
             </span>
             <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
               <button className="btn btn-secondary" style={{ padding: '8px 14px', fontSize: 13 }}
-                onClick={() => onEdit(contact)}>✏️ Modifier</button>
+                onClick={() => onEdit(contact)}><AdminIcon name="pencil" className="btn-svg" /> Modifier</button>
               <button className="btn" style={{ padding: '8px 14px', fontSize: 13, background: '#fee2e2', color: '#dc2626', border: 'none' }}
-                onClick={() => onDelete(contact.id)}>🗑️</button>
+                onClick={() => onDelete(contact.id)}><AdminIcon name="trash" className="btn-svg" /></button>
             </div>
           </div>
         )

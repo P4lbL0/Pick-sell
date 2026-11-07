@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { ProductColor, Product } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface ColorTableProps {
   colors: (ProductColor & { product?: Product })[]
@@ -55,8 +56,8 @@ export default function ColorTable({ colors, onEdit, onDelete }: ColorTableProps
                 )}
               </td>
               <td className="actions">
-                <button className="btn-icon edit" onClick={() => onEdit(color)} title="Éditer">✏️</button>
-                <button className="btn-icon delete" onClick={() => onDelete(color.id)} title="Supprimer">🗑️</button>
+                <button className="btn-icon edit" onClick={() => onEdit(color)} title="Éditer"><AdminIcon name="pencil" className="btn-svg" /></button>
+                <button className="btn-icon delete" onClick={() => onDelete(color.id)} title="Supprimer"><AdminIcon name="trash" className="btn-svg" /></button>
               </td>
             </tr>
           ))}

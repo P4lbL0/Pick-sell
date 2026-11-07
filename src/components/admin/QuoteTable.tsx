@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { ServiceQuote } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface QuoteTableProps {
   quotes: ServiceQuote[]
@@ -10,9 +11,9 @@ interface QuoteTableProps {
 }
 
 const serviceTypeLabel: Record<string, string> = {
-  repair: '🔧 Réparation',
-  custom: '✨ Personnalisation',
-  buyback: '🔄 Reprise',
+  repair: 'Réparation',
+  custom: 'Personnalisation',
+  buyback: 'Reprise',
 }
 
 export default function QuoteTable({ quotes, onEdit, onDelete }: QuoteTableProps) {
@@ -42,7 +43,7 @@ export default function QuoteTable({ quotes, onEdit, onDelete }: QuoteTableProps
                 <td><strong>{quote.title}</strong></td>
                 <td>
                   <span className={`badge badge-${quote.universe}`}>
-                    {quote.universe === 'horlogerie' ? '⌚' : '💻'} {quote.universe}
+                    {quote.universe}
                   </span>
                 </td>
                 <td>{serviceTypeLabel[quote.service_type] || quote.service_type}</td>
@@ -55,12 +56,12 @@ export default function QuoteTable({ quotes, onEdit, onDelete }: QuoteTableProps
                     onClick={() => setExpanded(expanded === quote.id ? null : quote.id)}
                     title="Voir les prestations"
                   >
-                    {expanded === quote.id ? '🔼' : '🔽'}
+                    <AdminIcon name={expanded === quote.id ? 'chevronUp' : 'chevronDown'} className="btn-svg" />
                   </button>
                 </td>
                 <td className="actions">
-                  <button className="btn-icon edit" onClick={() => onEdit(quote)} title="Éditer">✏️</button>
-                  <button className="btn-icon delete" onClick={() => onDelete(quote.id)} title="Supprimer">🗑️</button>
+                  <button className="btn-icon edit" onClick={() => onEdit(quote)} title="Éditer"><AdminIcon name="pencil" className="btn-svg" /></button>
+                  <button className="btn-icon delete" onClick={() => onDelete(quote.id)} title="Supprimer"><AdminIcon name="trash" className="btn-svg" /></button>
                 </td>
               </tr>
               {expanded === quote.id && (
@@ -81,7 +82,7 @@ export default function QuoteTable({ quotes, onEdit, onDelete }: QuoteTableProps
                         </div>
                       ))}
                       {quote.note && (
-                        <p className="quote-note">📌 {quote.note}</p>
+                        <p className="quote-note">Note : {quote.note}</p>
                       )}
                     </div>
                   </td>

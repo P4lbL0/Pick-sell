@@ -56,8 +56,8 @@ export default function ColorForm({ color, onClose }: ColorFormProps) {
       if (!response.ok) throw new Error(data.error || 'Erreur upload')
       setFormData(prev => ({ ...prev, image_url: data.url }))
       setPreview(data.url)
-    } catch (err: any) {
-      setError(`Erreur upload: ${err.message}`)
+    } catch (err: unknown) {
+      setError(`Erreur upload: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setUploading(false)
     }

@@ -24,6 +24,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email invalide' }, { status: 400 })
     }
 
+    // Champs libres du formulaire : bornés à 10 Ko pour qu'un envoi ne puisse pas remplir la table
+    if (JSON.stringify(rest).length > 10_000) {
+      return NextResponse.json({ error: 'Demande trop longue' }, { status: 413 })
+    }
+
     let data: Record<string, unknown> = rest
     if (rest.source === 'configurateur') {
       // Configurateur 3D : prix et récapitulatif recalculés ici à partir du code de la montre

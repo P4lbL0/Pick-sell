@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { Product } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface ProductTableProps {
   products: Product[]
@@ -85,7 +86,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                   <td className="product-title">{product.title}</td>
                   <td>
                     <span className={`badge badge-${product.universe}`}>
-                      {product.universe === 'horlogerie' ? '⌚' : '💻'} {product.universe}
+                      {product.universe}
                     </span>
                   </td>
                   <td>{product.category}</td>
@@ -96,7 +97,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                   <td>
                     {isSold ? (
                       <span className="badge" style={{ background: '#dcfce7', color: '#166534' }} title={product.sold_at ?? ''}>
-                        ✅ Vendu{product.sold_channel ? ` (${product.sold_channel})` : ''}
+                        <AdminIcon name="check" className="btn-svg" /> Vendu{product.sold_channel ? ` (${product.sold_channel})` : ''}
                       </span>
                     ) : (
                       <span className="badge" style={{ background: '#dbeafe', color: '#1e40af' }}>
@@ -107,7 +108,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                   <td>
                     {product.vinted_url ? (
                       <a href={product.vinted_url} target="_blank" rel="noopener noreferrer" className="vinted-link">
-                        🛍️ Voir
+                        <AdminIcon name="external" className="btn-svg" /> Voir
                       </a>
                     ) : (
                       <span className="no-link">—</span>
@@ -130,7 +131,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                         disabled={busy}
                         title="Marquer comme vendu"
                       >
-                        💸
+                        <AdminIcon name="euro" className="btn-svg" />
                       </button>
                     )}
                     <button
@@ -138,14 +139,14 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                       onClick={() => onEdit(product)}
                       title="Éditer"
                     >
-                      ✏️
+                      <AdminIcon name="pencil" className="btn-svg" />
                     </button>
                     <button
                       className="btn-icon delete"
                       onClick={() => onDelete(product.id)}
                       title="Supprimer"
                     >
-                      🗑️
+                      <AdminIcon name="trash" className="btn-svg" />
                     </button>
                   </td>
                 </tr>
@@ -170,7 +171,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
               boxShadow: '0 20px 50px rgba(0,0,0,0.2)',
             }}
           >
-            <h3 style={{ marginTop: 0 }}>💸 Marquer comme vendu</h3>
+            <h3 style={{ marginTop: 0 }}>Marquer comme vendu</h3>
             <p style={{ color: '#6b7280', fontSize: 14, marginTop: 4 }}>
               Le stock passera à 0 et le produit apparaîtra dans les statistiques de vente.
             </p>

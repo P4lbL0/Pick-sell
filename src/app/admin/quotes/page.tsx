@@ -8,6 +8,7 @@ import QuoteForm from '@/components/admin/QuoteForm'
 import QuoteTable from '@/components/admin/QuoteTable'
 import QuoteRequestTable from '@/components/admin/QuoteRequestTable'
 import QuoteFormConfigEditor from '@/components/admin/QuoteFormConfigEditor'
+import { rafraichirPastilles } from '@/lib/admin-notifications'
 
 type Tab = 'requests' | 'pricing' | 'config'
 
@@ -49,6 +50,7 @@ export default function QuotesPage() {
       const json = await res.json()
       if (!res.ok) throw new Error(json.error || 'Failed')
       setRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)))
+      rafraichirPastilles()
     } catch (err) {
       console.error('Erreur update statut:', err)
     }

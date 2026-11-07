@@ -8,8 +8,8 @@ interface HorlogerieLayoutProps {
 }
 
 export const metadata: Metadata = {
-  title: 'Ssæa Montres - Univers Horlogerie',
-  description: 'Découvrez notre collection de montres Seiko Mod, montres reconditionnées et services de réparation sur mesure.',
+  title: 'Ssæa Montres — Seiko MOD, vintage et réparation | Pick Sell',
+  description: 'Découvrez notre collection de montres Seiko MOD, montres vintage et reconditionnées, et nos services de réparation et de création sur-mesure.',
 }
 
 const horlogerieNavigation = [

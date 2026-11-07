@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { Icon } from '@/components/common/Icon'
 import QuoteRequestForm from '@/components/common/QuoteRequestForm'
 import type { QuoteFormConfig } from '@/lib/types'
 
@@ -51,7 +52,7 @@ export default function HorlogerieCustomPage() {
           <Link href="/horlogerie/services" className="text-amber-300 hover:text-amber-200 mb-4 inline-block">
             ← Retour aux services
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">🎨 Montre Personnalisée</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4"><Icon name="palette" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Montre Personnalisée</h1>
           <p className="text-xl text-amber-100">
             Créez la montre de vos rêves avec notre service de personnalisation sur mesure.
           </p>
@@ -63,7 +64,7 @@ export default function HorlogerieCustomPage() {
         <div className="max-w-4xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
             <div className="bg-amber-50 p-6 rounded-xl border border-amber-200">
-              <h3 className="font-bold text-gray-900 mb-3 text-lg">🔧 Seiko Mod</h3>
+              <h3 className="font-bold text-gray-900 mb-3 text-lg"><Icon name="wrench" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Seiko Mod</h3>
               <p className="text-gray-600 text-sm mb-3">
                 Nous sommes spécialisés dans le modding Seiko. Transformez votre SKX, Turtle ou autre base Seiko en une pièce unique.
               </p>
@@ -75,7 +76,7 @@ export default function HorlogerieCustomPage() {
               </ul>
             </div>
             <div className="bg-amber-50 p-6 rounded-xl border border-amber-200">
-              <h3 className="font-bold text-gray-900 mb-3 text-lg">✨ Build complet</h3>
+              <h3 className="font-bold text-gray-900 mb-3 text-lg"><Icon name="sparkle" className="w-[0.9em] h-[0.9em] inline-block align-[-0.1em] mr-2" />Build complet</h3>
               <p className="text-gray-600 text-sm mb-3">
                 Partez de zéro et concevez votre montre idéale. Choisissez chaque composant pour un résultat 100% personnel.
               </p>

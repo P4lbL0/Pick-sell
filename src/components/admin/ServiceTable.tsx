@@ -2,6 +2,7 @@
 
 import React from 'react'
 import { Service } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 
 interface ServiceTableProps {
   services: Service[]
@@ -32,7 +33,7 @@ export default function ServiceTable({ services, onEdit, onDelete }: ServiceTabl
               <td className="service-title">{service.title}</td>
               <td>
                 <span className={`badge badge-${service.universe}`}>
-                  {service.universe === 'horlogerie' ? '⌚' : '💻'} {service.universe}
+                  {service.universe}
                 </span>
               </td>
               <td>{service.type}</td>
@@ -43,14 +44,14 @@ export default function ServiceTable({ services, onEdit, onDelete }: ServiceTabl
                   onClick={() => onEdit(service)}
                   title="Éditer"
                 >
-                  ✏️
+                  <AdminIcon name="pencil" className="btn-svg" />
                 </button>
                 <button
                   className="btn-icon delete"
                   onClick={() => onDelete(service.id)}
                   title="Supprimer"
                 >
-                  🗑️
+                  <AdminIcon name="trash" className="btn-svg" />
                 </button>
               </td>
             </tr>

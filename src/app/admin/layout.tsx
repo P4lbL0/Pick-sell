@@ -1,13 +1,16 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { getSupabaseBrowser } from '@/lib/supabase-browser'
 import { AdminIcon, type AdminIconName } from '@/components/admin/AdminIcon'
+import { EVENEMENT_PASTILLES } from '@/lib/admin-notifications'
 import '../../styles/admin.css'
 
-const navItems: { section: string; links: { href: string; label: string; icon: AdminIconName; external?: boolean }[] }[] = [
+type Pastilles = { devis: number; messages: number }
+
+const navItems: { section: string; links: { href: string; label: string; icon: AdminIconName; external?: boolean; pastille?: keyof Pastilles }[] }[] = [
   {
     section: 'Gestion',
     links: [
@@ -16,7 +19,8 @@ const navItems: { section: string; links: { href: string; label: string; icon: A
       { href: '/admin/products', label: 'Produits', icon: 'box' },
       { href: '/admin/colors', label: 'Coloris', icon: 'palette' },
       { href: '/admin/services', label: 'Services', icon: 'wrench' },
-      { href: '/admin/quotes', label: 'Devis', icon: 'receipt' },
+      { href: '/admin/quotes', label: 'Devis', icon: 'receipt', pastille: 'devis' },
+      { href: '/admin/messages', label: 'Messages', icon: 'mail', pastille: 'messages' },
     ],
   },
   {
@@ -30,12 +34,13 @@ const navItems: { section: string; links: { href: string; label: string; icon: A
   {
     section: 'Utilitaires',
     links: [
+      { href: '/admin/compte', label: 'Mon compte', icon: 'key' },
       { href: '/', label: 'Voir le site', icon: 'eye', external: true },
     ],
   },
 ]
 
-function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () => void }) {
+function SidebarContent({ pathname, pastilles, onClose }: { pathname: string; pastilles: Pastilles; onClose?: () => void }) {
   return (
     <>
       <div className="admin-logo">
@@ -53,10 +58,13 @@ function SidebarContent({ pathname, onClose }: { pathname: string; onClose?: () 
                   <Link
                     href={link.href}
                     target={link.external ? '_blank' : undefined}
-                    className={`nav-link${pathname === link.href ? ' nav-link-active' : ''}`}
+                    className={`nav-link nav-link-row${pathname === link.href ? ' nav-link-active' : ''}`}
                     onClick={onClose}
                   >
                     <AdminIcon name={link.icon} />{link.label}
+                    {link.pastille && pastilles[link.pastille] > 0 && (
+                      <span className="nav-badge" aria-label={`${pastilles[link.pastille]} nouveau(x)`}>{pastilles[link.pastille]}</span>
+                    )}
                   </Link>
                 </li>
               ))}
@@ -76,6 +84,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
+  const [pastilles, setPastilles] = useState<Pastilles>({ devis: 0, messages: 0 })
+
+  // Compteurs des devis et messages non traités : au chargement, à chaque page, et quand une page en change un
+  useEffect(() => {
+    if (pathname === '/admin/login') return
+    let actif = true
+    const charger = () => {
+      fetch('/api/admin/notifications', { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (actif && d && typeof d.devis === 'number') setPastilles(d) })
+        .catch(() => {})
+    }
+    charger()
+    window.addEventListener(EVENEMENT_PASTILLES, charger)
+    return () => { actif = false; window.removeEventListener(EVENEMENT_PASTILLES, charger) }
+  }, [pathname])
 
   // La page de connexion s'affiche sans la barre latérale
   if (pathname === '/admin/login') return <>{children}</>
@@ -90,7 +114,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="admin-container">
       {/* Sidebar desktop */}
       <aside className="admin-sidebar">
-        <SidebarContent pathname={pathname} />
+        <SidebarContent pathname={pathname} pastilles={pastilles} />
       </aside>
 
       {/* Overlay mobile */}
@@ -103,7 +127,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <button className="drawer-close" onClick={() => setMenuOpen(false)} aria-label="Fermer le menu">
           <AdminIcon name="close" className="nav-icon" />
         </button>
-        <SidebarContent pathname={pathname} onClose={() => setMenuOpen(false)} />
+        <SidebarContent pathname={pathname} pastilles={pastilles} onClose={() => setMenuOpen(false)} />
       </aside>
 
       <main className="admin-main">

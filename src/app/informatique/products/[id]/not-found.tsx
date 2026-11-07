@@ -9,7 +9,7 @@ export default function NotFound() {
           Produit non trouvé
         </h2>
         <p className="text-gray-600 mb-8">
-          Désolé, le produit que vous recherchez n'existe pas ou a été supprimé.
+          Désolé, le produit que vous recherchez n&apos;existe pas ou a été supprimé.
         </p>
 
         <div className="space-y-3">
@@ -17,10 +17,10 @@ export default function NotFound() {
             href="/"
             className="inline-block w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition"
           >
-            Retour à l'accueil
+            Retour à l&apos;accueil
           </Link>
           <p className="text-sm text-gray-500">
-            Besoin d'aide?{' '}
+            Besoin d&apos;aide?{' '}
             <Link href="/contact" className="text-blue-600 hover:underline">
               Contactez-nous
             </Link>

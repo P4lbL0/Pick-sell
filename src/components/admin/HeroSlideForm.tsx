@@ -61,8 +61,8 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
         image_url: data.url,
       }))
       setPreview(data.url)
-    } catch (err: any) {
-      setError(`Erreur upload: ${err.message}`)
+    } catch (err: unknown) {
+      setError(`Erreur upload: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
       setUploading(false)
     }
@@ -125,7 +125,7 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
         {/* Choix du thème EN PREMIER — c'est le plus important */}
         <div className="form-group">
           <label htmlFor="universe_type" style={{ fontWeight: 700, fontSize: '1rem' }}>
-            Thème d'affichage *
+            Thème d&apos;affichage *
           </label>
           <div style={{
             background: universeBg[formData.universe_type],
@@ -192,7 +192,7 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
           <label>Image de fond de la bannière</label>
           <div style={{ background: '#f0f4ff', border: '2px dashed #667eea', borderRadius: 10, padding: '1rem', marginBottom: '0.5rem' }}>
             <p style={{ fontSize: '0.8rem', color: '#4a5568', marginBottom: '0.75rem', fontWeight: 600 }}>
-              Cette image s'affiche en grand fond sur la bannière principale du site.
+              Cette image s&apos;affiche en grand fond sur la bannière principale du site.
             </p>
             <label style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -214,7 +214,7 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
                   style={{ width: '100%', maxHeight: 140, borderRadius: 8, objectFit: 'cover', border: '2px solid #667eea' }} />
                 <button type="button" onClick={() => { setPreview(''); setFormData(p => ({ ...p, image_url: '' })) }}
                   style={{ fontSize: '0.75rem', color: '#e53e3e', background: 'none', border: 'none', cursor: 'pointer', padding: 0, marginTop: 6 }}>
-                  Supprimer l'image
+                  Supprimer l&apos;image
                 </button>
               </div>
             )}
@@ -225,7 +225,7 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
           <label htmlFor="video_url">Vidéo de fond (optionnel)</label>
           <div style={{ background: '#fff7ed', border: '2px dashed #f59e0b', borderRadius: 10, padding: '1rem' }}>
             <p style={{ fontSize: '0.8rem', color: '#92400e', marginBottom: '0.75rem', fontWeight: 600 }}>
-              La vidéo remplace l'image en fond de la bannière. Colle un lien direct vers un fichier .mp4.
+              La vidéo remplace l&apos;image en fond de la bannière. Colle un lien direct vers un fichier .mp4.
             </p>
             <input type="url" id="video_url" name="video_url"
               value={formData.video_url} onChange={handleChange}
@@ -235,7 +235,7 @@ export default function HeroSlideForm({ slide, onClose, defaultUniverse = 'horlo
         </div>
 
         <div className="form-group">
-          <label htmlFor="order_index">Ordre d'affichage *</label>
+          <label htmlFor="order_index">Ordre d&apos;affichage *</label>
           <input
             type="number"
             id="order_index"

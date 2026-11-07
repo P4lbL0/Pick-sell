@@ -1,9 +1,11 @@
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/supabase-auth'
+import { estUnRobot } from '@/lib/robots-ua'
 
 interface EventRow {
   id: string
+  user_agent: string | null
   event_type: string
   product_id: string | null
   universe: string | null
@@ -27,6 +29,9 @@ interface ProductRow {
   sold_channel: string | null
 }
 
+/** Arrondi au centime (évite 869.1800000000001 dans le chiffre d'affaires) */
+const centimes = (n: number) => Math.round(n * 100) / 100
+
 export async function GET(request: NextRequest) {
   const denied = await requireAdmin()
   if (denied) return denied
@@ -37,23 +42,36 @@ export async function GET(request: NextRequest) {
 
     const admin = getSupabaseAdmin()
 
-    const [eventsRes, productsRes] = await Promise.all([
-      admin
-        .from('product_events')
-        .select('id,event_type,product_id,universe,path,session_id,created_at,metadata')
-        .gte('created_at', since)
-        .order('created_at', { ascending: false })
-        .limit(5000),
+    // Supabase renvoie au plus 1 000 lignes par requête : on lit les événements par pages
+    const PAGE = 1000
+    const lireEvenements = async (): Promise<EventRow[]> => {
+      const lignes: EventRow[] = []
+      for (let debut = 0; debut < 50_000; debut += PAGE) {
+        const { data, error } = await admin
+          .from('product_events')
+          .select('id,event_type,product_id,universe,path,session_id,created_at,metadata,user_agent')
+          .gte('created_at', since)
+          .order('created_at', { ascending: false })
+          .range(debut, debut + PAGE - 1)
+        if (error) throw error
+        lignes.push(...((data ?? []) as EventRow[]))
+        if (!data || data.length < PAGE) break
+      }
+      return lignes
+    }
+
+    const [toutesLignes, productsRes] = await Promise.all([
+      lireEvenements(),
       admin
         .from('products')
         .select('id,title,price,universe,category,image_url,stock,vinted_url,sold_at,sold_price,sold_channel')
         .order('created_at', { ascending: false }),
     ])
 
-    if (eventsRes.error) throw eventsRes.error
     if (productsRes.error) throw productsRes.error
 
-    const events = (eventsRes.data ?? []) as EventRow[]
+    // Les visites de robots enregistrées avant le filtre de /api/track sont écartées ici
+    const events = toutesLignes.filter(e => !estUnRobot(e.user_agent))
     const products = (productsRes.data ?? []) as ProductRow[]
 
     // ── Overview totaux ──────────────────────────────────────
@@ -127,19 +145,19 @@ export async function GET(request: NextRequest) {
     const soldProducts = products.filter(p => p.sold_at !== null)
     const sales = {
       count: soldProducts.length,
-      revenue: soldProducts.reduce((sum, p) => sum + Number(p.sold_price ?? p.price ?? 0), 0),
+      revenue: centimes(soldProducts.reduce((sum, p) => sum + Number(p.sold_price ?? p.price ?? 0), 0)),
       byUniverse: {
         horlogerie: {
           count: soldProducts.filter(p => p.universe === 'horlogerie').length,
-          revenue: soldProducts
+          revenue: centimes(soldProducts
             .filter(p => p.universe === 'horlogerie')
-            .reduce((s, p) => s + Number(p.sold_price ?? p.price ?? 0), 0),
+            .reduce((s, p) => s + Number(p.sold_price ?? p.price ?? 0), 0)),
         },
         informatique: {
           count: soldProducts.filter(p => p.universe === 'informatique').length,
-          revenue: soldProducts
+          revenue: centimes(soldProducts
             .filter(p => p.universe === 'informatique')
-            .reduce((s, p) => s + Number(p.sold_price ?? p.price ?? 0), 0),
+            .reduce((s, p) => s + Number(p.sold_price ?? p.price ?? 0), 0)),
         },
       },
       recent: soldProducts

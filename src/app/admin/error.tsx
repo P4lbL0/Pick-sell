@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 
 export default function AdminError({
   error,
@@ -39,7 +40,7 @@ export default function AdminError({
           Oops! Une erreur
         </h1>
         <p className="text-gray-600 text-center mb-6">
-          Quelque chose a mal viré dans le panneau d'administration.
+          Quelque chose a mal viré dans le panneau d&apos;administration.
         </p>
 
         {process.env.NODE_ENV === 'development' && error.message && (
@@ -57,12 +58,12 @@ export default function AdminError({
           >
             Réessayer
           </button>
-          <a
+          <Link
             href="/"
             className="w-full bg-gray-200 hover:bg-gray-300 text-gray-900 font-semibold py-3 px-4 rounded-lg transition duration-200 text-center block"
           >
-            Retour à l'accueil
-          </a>
+            Retour à l&apos;accueil
+          </Link>
         </div>
       </div>
     </div>

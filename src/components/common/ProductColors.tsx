@@ -5,11 +5,10 @@ import { useState } from 'react'
 import Image from 'next/image'
 
 interface ProductColorsProps {
-  productId: string
   colors: ProductColor[]
 }
 
-export function ProductColors({ productId, colors }: ProductColorsProps) {
+export function ProductColors({ colors }: ProductColorsProps) {
   const [selectedColorId, setSelectedColorId] = useState<string | null>(
     colors.length > 0 ? colors[0].id : null
   )
