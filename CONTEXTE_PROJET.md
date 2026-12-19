@@ -1,5 +1,36 @@
 # CONTEXTE PROJET — Pick Sell
-> Fichier mis à jour à chaque modification. Dernière MAJ : 2026-11-07
+> Fichier mis à jour à chaque modification. Dernière MAJ : 2026-12-19
+
+---
+
+## RETOURS DE LA BOUTIQUE DU 2026-12-19 — refonte en Ssaea Paris (rien de codé)
+
+La boutique a envoyé un PDF de 12 pages (« modif site ssaea »). Consigne d'Angelos : **repartir de zéro**, ne pas s'attacher au design actuel. Avant de coder : réponses au questionnaire « Arbitrages refonte Ssaea » (artefact claude.ai), puis **maquette à valider**.
+
+Demandes (page du PDF → demande → site de référence) :
+| p. | Demande | Référence |
+|----|---------|-----------|
+| 2 | Nom **Ssaea Paris** partout (plus de Pick Sell), « Seiko MOD » retiré ; garder le fond à motif de montre + y ajouter le S à aiguille du logo | — |
+| 3 | En-tête : « Ssæa » seul, lien **Collection**, icônes **compte** et **panier**, bouton « Services » ; autres animations/couleurs pour le titre | — |
+| 4 | Animation du logo à l'entrée du site et aux changements de page | duxotwatches.com |
+| 5 | Accueil en **3 univers** : Création / Collection / Services, chacun son fond et sa couleur | mercedes-benz.fr |
+| 6 | Univers Création : texte à gauche, montre entourée de pièces à droite, « Créer ma montre » | yansmode.com/password |
+| 7 | Collection en 3 catégories : Notre collection Ssaea / Montres diverses / Pièces et accessoires | — |
+| 8 | Fiche produit : « Ajouter au panier », Description et Caractéristiques en accordéons, tout modifiable | — |
+| 9 | Barre panier fixe en bas de la fiche | omegawatches.com (Planet Ocean) |
+| 10 | Présentation interactive pour la collection Ssaea (plus tard) et quelques montres neuves | audi.fr (A3 Sportback) |
+| 11 | Services : « Montre personnalisée » retirée ; cartes à choisir avec photo en fond | horlogeriedupassage.fr, montreservice.fr |
+
+Ce que font vraiment les sites de référence (vus le 2026-12-19, captures locales non versionnées dans `docs/screens/references/`) :
+- **Duxot** : écran plein couleur de fond avec le logo au centre, s'efface en 0,2 s quand la page est chargée, revient à chaque changement de page. Le fond rouge de la capture du PDF était un visuel Black Friday (remplacé depuis).
+- **Mercedes** : pilule à 3 choix (Mercedes-Benz / AMG / Maybach) posée à cheval entre la bannière sombre et le contenu ; chaque choix ouvre la gamme filtrée.
+- **Yan's Mode** : page coupée en deux, gauche claire (titre, texte, email, contacts), droite sombre (montre entourée de vignettes de pièces, bouton blanc « Créer ma montre »). Le personnalisateur derrière est en 2D (photos superposées), choix à gauche, montre à droite, bouton « Surprends-moi ».
+- **Omega** : barre fixe en bas (vignette, nom, prix, bouton « Ajouter au panier »), cachée tant que le vrai bouton est visible, glisse en 0,4 s quand on le dépasse. Accordéons Description / Caractéristiques / Données techniques / Bracelet.
+- **Audi** : pas de 3D. Voiture détourée sur fond sombre, épinglée pendant le défilement, zoom à travers les lettres « A3 » qui laissent voir la voiture, puis chiffres clés.
+- **Horlogerie du Passage** : 8 cartes blanches arrondies sur fond crème, titre + ligne + prix « dès », « Voir la page → ».
+- **Montre Service** : bloc gris arrondi, titre + « Nous contacter » à gauche, grande photo d'atelier à droite.
+
+À trancher (questionnaire) : sens de « partir de zéro » (base + admin gardés ?), sort de l'informatique, ordre de livraison, nom de domaine, logo vectoriel, moment de l'animation, statut légal / SIRET, paiement (Stripe ou demande de commande), compte client, livraison, place des 9 Seiko MOD, type de présentation interactive, personnalisateur (3D actuel ou 2D), liste des services.
 
 ---
 
@@ -329,6 +360,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre
 | 2026-09-19 | **Configurateur 3D (démo cachée)** : page `/horlogerie/configurateur` (three.js, vue éclatée au curseur, 7 pièces, nuancier, prix en direct, incompatibilités, lien partageable), catalogue d'exemple, envoi en devis avec prix recalculé côté serveur, bloc « Montre composée » + « Voir la montre en 3D » dans l'admin Devis, emojis du tableau des demandes → SVG | `src/app/horlogerie/configurateur/page.tsx`, `src/components/configurateur/*`, `src/lib/configurateur/*`, `src/app/api/quote-requests/route.ts`, `src/components/admin/QuoteRequestTable.tsx`, `src/components/admin/AdminIcon.tsx`, `public/configurateur/montre.glb`, `public/draco/*` |
 
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
+| 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
 | 2026-11-07 | **Audit + corrections** (voir « AUDIT DU 2026-11-07 ») : Next 16.4.5, vidéo de la montre phare sur Horlogerie, accueil aux chiffres réels sans l'informatique, fiches produit (mode sombre, mise en forme, SEO, fusion), sitemap / robots, pages admin Messages et Mon compte + pastilles, stats sans robots, emojis → SVG, nettoyage base | `src/app/**`, `src/components/**`, `src/lib/{site,texte,products,product-metadata,robots-ua,admin-notifications}.ts`, `public/videos/*`, `supabase/migrations/20261107120000_nettoyage_restes.sql` |
 
 ---

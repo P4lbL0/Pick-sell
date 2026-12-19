@@ -42,3 +42,6 @@ next-env.d.ts
 
 # supabase cli
 supabase/.temp
+
+# captures de sites tiers (références de design) : jamais dans le dépôt public
+/docs/screens/references/
