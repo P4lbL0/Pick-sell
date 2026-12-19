@@ -59,6 +59,17 @@ export function formatPrice(price: number): string {
   }).format(price)
 }
 
+/** Prix sans centimes quand ils sont nuls (170 €), avec sinon (15,50 €). */
+export function formatPrixCourt(price: number): string {
+  const entier = Number.isInteger(Number(price))
+  return new Intl.NumberFormat('fr-FR', {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: entier ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(price)
+}
+
 /**
  * Format date to French locale
  */

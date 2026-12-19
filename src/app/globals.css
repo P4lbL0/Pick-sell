@@ -336,6 +336,9 @@ body {
 @keyframes ss-trotteuse { to { transform: rotate(360deg); } }
 .ss-trotteuse { transform-origin: 36.04% 72.22%; animation: ss-trotteuse 60s linear infinite; }
 
+@keyframes ss-apparition { from { opacity: 0; transform: translateY(8px); } }
+.ss-apparition { animation: ss-apparition .3s ease both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .ss-fondu-page, .ss-intro, .ss-intro-logo, .ss-intro-aiguille, .ss-revele, .ss-trotteuse { animation: none; }
+  .ss-fondu-page, .ss-intro, .ss-intro-logo, .ss-intro-aiguille, .ss-revele, .ss-trotteuse, .ss-apparition { animation: none; }
 }

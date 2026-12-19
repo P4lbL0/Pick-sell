@@ -3,14 +3,14 @@ import type { Product } from '@/lib/types'
 import { formatPrice } from '@/utils/constants'
 import { resume } from '@/lib/texte'
 
-/** Titre, description et photo de partage (WhatsApp, Instagram, Google) d'une fiche produit. */
-export function productMetadata(product: Product | null, marque: string): Metadata {
+/** Titre, description et photo de partage (WhatsApp, Instagram, Google) d'une fiche produit ; `adresse` remplace l'URL canonique par défaut. */
+export function productMetadata(product: Product | null, marque: string, adresse?: string): Metadata {
   if (!product) return { title: `Produit introuvable — ${marque}` }
 
   const title = `${product.title.trim()} — ${formatPrice(product.price)} | ${marque}`
   const description = resume(product.short_description || product.long_description) || product.title
   const image = product.image_url?.trim()
-  const url = `/${product.universe}/products/${product.id}`
+  const url = adresse ?? `/${product.universe}/products/${product.id}`
 
   return {
     title,

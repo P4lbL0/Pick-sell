@@ -28,7 +28,7 @@ const COLONNES = [
 
 export function Pied() {
   return (
-    <footer className="border-t border-ivoire-clair/10 bg-noir px-5 pb-10 pt-16 text-ivoire-clair sm:px-8 sm:pt-20">
+    <footer className="border-t border-ivoire-clair/10 bg-noir px-5 pb-10 pt-16 text-ivoire-clair sm:px-8 sm:pt-20 [body:has([data-barre-achat])_&]:pb-28">
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-16 gap-y-10">
         <div className="max-w-xs">
           <Image src="/brand/ssaea-logo-ivoire.svg" alt="Ssæa Paris" width={150} height={93} unoptimized className="mb-5 h-auto w-[150px]" />

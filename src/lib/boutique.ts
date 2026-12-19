@@ -39,6 +39,38 @@ export function categorieDuProduit(categorie: Product['category']): CategorieBou
   return CATEGORIES_BOUTIQUE.find(c => c.categorie === categorie)
 }
 
+/** Libellé de disponibilité affiché sur les cartes et les fiches. */
+export function etatStock(stock: number): string {
+  if (stock <= 0) return 'Vendu'
+  return stock === 1 ? 'Pièce unique' : 'En stock'
+}
+
+/**
+ * Modes de livraison (décision du 2026-12-19).
+ * Le tarif Colissimo reste à fixer par la boutique : tant qu'il vaut null,
+ * il s'affiche « à confirmer » et la commande en Colissimo ne peut pas être payée.
+ */
+export const TARIF_COLISSIMO: number | null = null
+
+export const MODES_LIVRAISON = [
+  {
+    id: 'colissimo',
+    titre: 'Colissimo suivi',
+    texte: 'Livraison à domicile partout en France, avec numéro de suivi.',
+    recap: 'Livraison Colissimo',
+    prix: TARIF_COLISSIMO,
+  },
+  {
+    id: 'main-propre',
+    titre: 'Remise en main propre',
+    texte: 'En Île-de-France, sur rendez-vous fixé avec vous après la commande.',
+    recap: 'Remise en main propre',
+    prix: 0,
+  },
+] as const satisfies readonly { id: string; titre: string; texte: string; recap: string; prix: number | null }[]
+
+export type ModeLivraison = (typeof MODES_LIVRAISON)[number]['id']
+
 /** Adresse publique d'une fiche produit. */
 export function lienProduit(id: string | number): string {
   return `/produit/${id}`

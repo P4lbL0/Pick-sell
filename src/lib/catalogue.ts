@@ -1,7 +1,8 @@
 import { cache } from 'react'
 import { supabase } from '@/lib/supabase'
 import type { Product } from '@/lib/types'
-import { CATEGORIES_BOUTIQUE, type CategorieBoutique } from '@/lib/boutique'
+import { getProduct } from '@/lib/products'
+import { CATEGORIES_BOUTIQUE, categorieDuProduit, type CategorieBoutique } from '@/lib/boutique'
 
 /** Champs utiles aux listes (cartes produit, vignettes). */
 export type ProduitCarte = Pick<Product, 'id' | 'title' | 'price' | 'category' | 'stock' | 'image_url' | 'short_description'>
@@ -67,3 +68,26 @@ export const getVignettesAccueil = cache(async (): Promise<VignettesAccueil> => 
     pieces: parCategorie('accessories').slice(0, 4),
   }
 })
+
+/** Un produit vendu sur la boutique (horlogerie, dans une des trois catégories), vendu ou non. */
+export const getProduitBoutique = cache(async (id: string): Promise<{ produit: Product; categorie: CategorieBoutique } | null> => {
+  const produit = await getProduct('horlogerie', id)
+  const categorie = produit && categorieDuProduit(produit.category)
+  return produit && categorie ? { produit, categorie } : null
+})
+
+/** Produits du panier : relus en base à chaque affichage (prix et stock à jour). */
+export async function getProduitsParIds(ids: string[]): Promise<ProduitCarte[]> {
+  if (!ids.length) return []
+  const { data, error } = await supabase
+    .from('products')
+    .select(CHAMPS_CARTE)
+    .eq('universe', 'horlogerie')
+    .in('category', CATEGORIES_BOUTIQUE.map(c => c.categorie))
+    .in('id', ids)
+  if (error) {
+    console.error('[catalogue] produits du panier', error.message)
+    return []
+  }
+  return (data ?? []) as ProduitCarte[]
+}
