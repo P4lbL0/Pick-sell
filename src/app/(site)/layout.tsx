@@ -12,9 +12,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       <script dangerouslySetInnerHTML={{ __html: SCRIPT_INTRO }} />
       <IntroLogo />
-      <Entete />
-      {children}
-      <Pied />
+      {/* Pleine hauteur : sur une page courte, le pied reste en bas sans bande blanche dessous */}
+      <div className="flex min-h-dvh flex-col bg-ivoire">
+        <Entete />
+        <div className="flex-1">{children}</div>
+        <Pied />
+      </div>
     </>
   )
 }

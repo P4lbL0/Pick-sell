@@ -8,7 +8,7 @@ import { AdminIcon, type AdminIconName } from '@/components/admin/AdminIcon'
 import { EVENEMENT_PASTILLES } from '@/lib/admin-notifications'
 import '../../styles/admin.css'
 
-type Pastilles = { devis: number; messages: number }
+type Pastilles = { devis: number; messages: number; commandes: number }
 
 const navItems: { section: string; links: { href: string; label: string; icon: AdminIconName; external?: boolean; pastille?: keyof Pastilles }[] }[] = [
   {
@@ -16,6 +16,7 @@ const navItems: { section: string; links: { href: string; label: string; icon: A
     links: [
       { href: '/admin', label: 'Tableau de bord', icon: 'dashboard' },
       { href: '/admin/stats', label: 'Statistiques & ventes', icon: 'chart' },
+      { href: '/admin/commandes', label: 'Commandes', icon: 'euro', pastille: 'commandes' },
       { href: '/admin/products', label: 'Produits', icon: 'box' },
       { href: '/admin/colors', label: 'Coloris', icon: 'palette' },
       { href: '/admin/services', label: 'Services', icon: 'wrench' },
@@ -84,7 +85,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
-  const [pastilles, setPastilles] = useState<Pastilles>({ devis: 0, messages: 0 })
+  const [pastilles, setPastilles] = useState<Pastilles>({ devis: 0, messages: 0, commandes: 0 })
 
   // Compteurs des devis et messages non traités : au chargement, à chaque page, et quand une page en change un
   useEffect(() => {
@@ -93,7 +94,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const charger = () => {
       fetch('/api/admin/notifications', { cache: 'no-store' })
         .then(r => (r.ok ? r.json() : null))
-        .then(d => { if (actif && d && typeof d.devis === 'number') setPastilles(d) })
+        .then(d => { if (actif && d && typeof d.devis === 'number') setPastilles({ commandes: 0, ...d }) })
         .catch(() => {})
     }
     charger()

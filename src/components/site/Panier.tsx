@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Icon } from '@/components/common/Icon'
 import type { ProduitCarte } from '@/lib/catalogue'
@@ -19,8 +20,15 @@ interface Donnees {
   produits: Record<string, ProduitCarte>
 }
 
-/** Page panier : lignes relues en base (prix et stock à jour), choix de la livraison, récapitulatif. */
-export function Panier() {
+interface Props {
+  /** Clés Stripe configurées : paiement par carte ; sinon la commande part en demande */
+  paiementEnLigne: boolean
+  comptesActifs: boolean
+}
+
+/** Page panier : lignes relues en base (prix et stock à jour), livraison, coordonnées, paiement ou demande. */
+export function Panier({ paiementEnLigne, comptesActifs }: Props) {
+  const router = useRouter()
   const lignes = usePanier()
   const pret = useSurNavigateur()
   const cle = lignes.map(l => l.id).sort().join(',')
@@ -28,6 +36,8 @@ export function Panier() {
   const [erreur, setErreur] = useState(false)
   const [essai, setEssai] = useState(0)
   const [mode, setMode] = useState<ModeLivraison>('colissimo')
+  const [envoi, setEnvoi] = useState(false)
+  const [erreurCommande, setErreurCommande] = useState('')
 
   useEffect(() => {
     if (!cle) return
@@ -84,8 +94,49 @@ export function Panier() {
   const prixLivraison = livraison.prix
   const libelleLivraison = (prix: number | null) => (prix === null ? 'À confirmer' : prix === 0 ? 'Gratuit' : formatPrixCourt(prix))
 
+  // Raison d'empêcher l'envoi, affichée au-dessus du bouton
+  const blocage = !aJour
+    ? 'Vérification du panier…'
+    : articles.some(a => !a.produit || a.max === 0)
+      ? 'Retirez les articles qui ne sont plus disponibles.'
+      : paiementEnLigne && prixLivraison === null
+        ? 'Le tarif Colissimo n’est pas encore fixé : choisissez la remise en main propre ou écrivez-nous.'
+        : ''
+
+  const commander = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (blocage || envoi) return
+    const champs = new FormData(e.currentTarget)
+    setEnvoi(true)
+    setErreurCommande('')
+    try {
+      const reponse = await fetch('/api/commandes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lignes: disponibles.map(a => ({ id: a.ligne.id, quantite: a.quantite })),
+          livraison: mode,
+          email: champs.get('email'),
+          nom: champs.get('nom'),
+          telephone: champs.get('telephone'),
+          cgv: champs.get('cgv') === 'on',
+        }),
+      })
+      const d: { url?: string; numero?: string; erreur?: string } = await reponse.json().catch(() => ({}))
+      if (!reponse.ok) throw new Error(d.erreur || 'La commande n’a pas pu être envoyée.')
+      if (d.url) {
+        window.location.assign(d.url) // page de paiement Stripe
+        return
+      }
+      router.push(`/commande/merci?n=${encodeURIComponent(d.numero ?? '')}`)
+    } catch (err) {
+      setErreurCommande(err instanceof Error ? err.message : 'La commande n’a pas pu être envoyée.')
+      setEnvoi(false)
+    }
+  }
+
   return (
-    <div className="flex flex-wrap items-start gap-x-14 gap-y-10">
+    <form onSubmit={commander} className="flex flex-wrap items-start gap-x-14 gap-y-10">
       <div className="grid min-w-0 flex-[999_1_560px] grid-cols-1 gap-10">
         <ul className="grid grid-cols-1 gap-4" aria-busy={!aJour}>
           {articles.map(({ ligne, produit, max, quantite }) => {
@@ -171,6 +222,23 @@ export function Panier() {
             ))}
           </div>
         </fieldset>
+
+        <div>
+          <p className="mb-4 text-[13px] font-semibold uppercase tracking-[0.16em]">Vos coordonnées</p>
+          <div className="grid gap-4 rounded-[20px] bg-white p-6">
+            <Champ label="Adresse email" name="email" type="email" autoComplete="email" required placeholder="vous@exemple.fr" />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Champ label={paiementEnLigne ? 'Nom (facultatif)' : 'Nom'} name="nom" autoComplete="name" required={!paiementEnLigne} maxLength={120} />
+              <Champ label="Téléphone (facultatif)" name="telephone" type="tel" autoComplete="tel" maxLength={40} />
+            </div>
+            <p className="text-[13px] leading-normal text-pierre">
+              {paiementEnLigne
+                ? 'Adresse de livraison et carte : saisies à l’étape suivante, sur la page de paiement sécurisée.'
+                : 'Nous vous écrivons à cette adresse pour confirmer la commande.'}
+              {comptesActifs && ' Vous pourrez la suivre dans votre espace client, avec un lien reçu par email.'}
+            </p>
+          </div>
+        </div>
       </div>
 
       <aside aria-label="Récapitulatif" className="min-w-0 flex-[1_1_320px] rounded-3xl bg-noir p-8 text-ivoire-clair lg:sticky lg:top-24">
@@ -189,9 +257,43 @@ export function Panier() {
           <span>Total</span>
           <span>{prixLivraison === null ? `${formatPrixCourt(sousTotal)} + livraison` : formatPrixCourt(sousTotal + prixLivraison)}</span>
         </p>
-        <Link href="/collection" className="mt-4 inline-block border-b border-laiton text-sm">Continuer mes achats</Link>
+
+        <label className="mb-5 mt-5 flex cursor-pointer items-start gap-3 text-[13px] leading-normal">
+          <input type="checkbox" name="cgv" required className="mt-0.5 h-[18px] w-[18px] flex-none accent-laiton" />
+          <span className="text-[#D6D0C5]">
+            J’accepte les <Link href="/conditions-de-vente" className="text-ivoire-clair underline underline-offset-2">conditions générales de vente</Link>,
+            dont le droit de rétractation de 14 jours.
+          </span>
+        </label>
+        {erreurCommande && (
+          <p role="alert" className="mb-4 rounded-xl bg-[#3A1E18] px-4 py-3 text-sm leading-normal text-[#F3D9D2]">{erreurCommande}</p>
+        )}
+        {blocage && <p className="mb-4 text-sm leading-normal text-pierre-claire">{blocage}</p>}
+        <button
+          type="submit"
+          disabled={!!blocage || envoi}
+          className="flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ivoire-clair px-5 font-medium text-noir transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Icon name={paiementEnLigne ? 'cadenas' : 'envoi'} className="h-[18px] w-[18px] shrink-0" epaisseur={1.7} />
+          {envoi ? 'Envoi…' : paiementEnLigne ? 'Payer par carte' : 'Envoyer ma demande'}
+        </button>
+        <p className="mt-4 text-center text-[13px] leading-normal text-[#B9B2A6]">
+          {paiementEnLigne
+            ? 'Paiement sécurisé par Stripe. Vous êtes redirigé vers sa page de paiement.'
+            : 'Aucun paiement maintenant : nous vous recontactons par email pour confirmer la disponibilité et le règlement.'}
+        </p>
+        <Link href="/collection" className="mt-5 inline-block border-b border-laiton text-sm">Continuer mes achats</Link>
       </aside>
-    </div>
+    </form>
+  )
+}
+
+function Champ({ label, ...props }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="grid gap-2 text-sm font-medium">
+      {label}
+      <input {...props} className="min-h-12 rounded-xl border border-encre/25 bg-white px-4 text-[15px] font-normal placeholder:text-pierre/70" />
+    </label>
   )
 }
 

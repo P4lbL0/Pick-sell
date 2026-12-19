@@ -144,3 +144,44 @@ export interface QuoteRequest {
   notes?: string
   created_at: string
 }
+
+/** Commandes de la boutique (table orders, migration 20261219120000_commandes). */
+export type StatutCommande = 'demande' | 'attente_paiement' | 'payee' | 'a_verifier' | 'expediee' | 'remise' | 'annulee'
+
+export interface AdresseCommande {
+  nom?: string | null
+  ligne1?: string | null
+  ligne2?: string | null
+  code_postal?: string | null
+  ville?: string | null
+  pays?: string | null
+}
+
+export interface ArticleCommande {
+  id: number
+  order_id: string
+  product_id: number | null
+  titre: string
+  prix_unitaire: number
+  quantite: number
+}
+
+export interface Commande {
+  id: string
+  numero: string
+  created_at: string
+  statut: StatutCommande
+  email: string
+  nom: string | null
+  telephone: string | null
+  livraison: 'colissimo' | 'main-propre'
+  frais_livraison: number
+  sous_total: number
+  total: number
+  adresse: AdresseCommande | null
+  stripe_session_id: string | null
+  paye_le: string | null
+  note_admin: string | null
+  vu_admin: boolean
+  order_items?: ArticleCommande[]
+}

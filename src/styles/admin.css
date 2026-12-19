@@ -1419,6 +1419,104 @@
   margin-bottom: 20px;
 }
 
+/* ===== COMMANDES DE LA BOUTIQUE ===== */
+.order-status {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #edf2f7;
+  color: #4a5568;
+}
+.order-status-demande,
+.order-status-a_verifier {
+  background: #fef3c7;
+  color: #92400e;
+}
+.order-status-payee {
+  background: #dcfce7;
+  color: #166534;
+}
+.order-status-attente_paiement {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+.order-status-annulee {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 24px;
+  margin-bottom: 14px;
+}
+.order-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #718096;
+  margin: 0 0 4px 0;
+}
+.order-value {
+  color: #2d3748;
+  margin: 0 0 2px 0;
+}
+.order-address {
+  white-space: pre-line;
+  color: #4a5568;
+}
+.order-items {
+  list-style: none;
+  margin: 0 0 14px 0;
+  padding: 10px 0 0 0;
+  border-top: 1px solid #edf2f7;
+}
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+  color: #2d3748;
+}
+.order-alert {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0 0 14px 0;
+  font-size: 14px;
+}
+.order-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.order-note label {
+  font-size: 13px;
+  color: #718096;
+}
+.order-note textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.order-note textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
 /* ===== MON COMPTE ===== */
 .account-card {
   background: white;

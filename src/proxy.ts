@@ -26,6 +26,9 @@ export async function proxy(request: NextRequest) {
   const isAdmin = user?.app_metadata?.role === 'admin'
   const { pathname } = request.nextUrl
 
+  // Espace client : seulement le rafraîchissement de session ci-dessus, pas de contrôle admin
+  if (pathname === '/compte' || pathname.startsWith('/compte/')) return response
+
   if (pathname === LOGIN_PATH) {
     if (isAdmin) return NextResponse.redirect(new URL('/admin', request.url))
     return response
@@ -43,5 +46,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/upload'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/upload', '/compte/:path*'],
 }

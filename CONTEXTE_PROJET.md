@@ -61,7 +61,7 @@ Tout se code sur la branche `refonte-ssaea` : `main` (le site en ligne) ne bouge
 |-------|---------|------|
 | 1 | Fondations + accueil : polices Bodoni Moda / Inter (layout racine), couleurs en jetons Tailwind (`noir`, `ivoire`, `laiton`, `sable`, `brume`, `acier`…), favicon S + aiguille, groupe de routes `src/app/(site)/` (intro du logo une fois par session, en-tête, pied, fondu entre pages), accueil (bannière + pilule Création / Collection / Services avec les vraies photos), panier local (`src/lib/panier.ts`), catalogue (`src/lib/catalogue.ts`), catégories et services (`src/lib/boutique.ts`) | Fait le 2026-12-19 |
 | 2 | Collection `/collection/[categorie]` (`/collection` → `/collection/ssaea`), fiche `/produit/[id]` (volets Description / Livraison, barre panier fixe façon Omega), page `/panier` (prix et stock relus via `GET /api/panier?ids=`, quantités bornées au stock, articles vendus signalés, choix de la livraison, récapitulatif) | Fait le 2026-12-19 |
-| 3 | Commandes : table + Stripe Checkout + webhook (sans clés Stripe : la commande est enregistrée comme demande), compte client par lien email, page Commandes de l'admin | À faire |
+| 3 | Commandes : tables `orders` / `order_items` (migration `20261219120000_commandes.sql`), `POST /api/commandes` (prix relus en base), Stripe Checkout + webhook `/api/stripe/webhook` (sans clé Stripe : la commande est enregistrée comme « demande » et la boutique recontacte le client), page `/commande/merci` (vide le panier), espace client `/compte` par lien email (codé, fermé jusqu'au lancement), page **Commandes** de l'admin avec pastille | Fait le 2026-12-19 |
 | 4 | `/creation` + configurateur restylé, `/services` (8 cartes + devis), `/contact` | À faire |
 | 5 | Pages légales, SEO (sitemap, redirections 301 depuis `/horlogerie/**` et `/informatique/**`), suppression des anciennes pages, admin (libellés, caractéristiques), présentation façon Audi | À faire |
 
@@ -71,11 +71,24 @@ Reporté volontairement :
 - volet **Caractéristiques** de la fiche : pas encore de champ en base (la boutique les écrit pour l'instant dans la description longue) → étape 5, avec la saisie dans l'admin ;
 - encart « Présentation » de la collection Ssæa (maquette) → étape 5, avec la page façon Audi ;
 - tarif Colissimo : `TARIF_COLISSIMO = null` dans `src/lib/boutique.ts`, affiché « à confirmer » tant que la boutique ne l'a pas donné ;
-- bouton de paiement, email et case CGV du panier → étape 3.
+- page Commandes de l'admin : compilée et protégée (redirection vers la connexion vérifiée), mais pas vue à l'écran en local faute de session admin sur la machine de test ;
+- parcours complet avec une vraie commande en base (création → admin → « Marquer payée » → stock décompté) : non joué, pour ne pas écrire dans la base de production sans accord. Testé sans écriture : refus serveur (CGV, email, panier vide, nom manquant, article indisponible), webhook fermé sans clés (503), `/auth/confirm` sans jeton → `/compte?lien=invalide`, message d'erreur et redirection du panier (réponse simulée dans le navigateur).
+
+### Commandes : comment ça marche
+- **Sans clé Stripe (aujourd'hui)** : le panier envoie une **demande** (email, nom, téléphone facultatif). Statut `demande`, rien n'est décompté. Dans l'admin, « Marquer payée » (règlement reçu hors site) décompte le stock via la fonction SQL `valider_paiement_commande`.
+- **Avec clé Stripe** : le panier crée la commande (`attente_paiement`) puis renvoie vers Stripe Checkout (30 min). Le webhook valide le paiement, décompte le stock et passe la commande en `payee` — ou `a_verifier` si une pièce n'était plus en stock (à rembourser depuis Stripe ou à régulariser). Session expirée → `annulee`.
+- Le bouton « Payer par carte » reste bloqué tant que `TARIF_COLISSIMO` vaut `null` (on ne peut pas encaisser des frais de port inconnus) : la boutique doit donner le prix, ou choisir la remise en main propre.
+- Statuts : `demande` → `payee` → `expediee` / `remise`, ou `annulee`. Numéro lisible `SS-1001`, `SS-1002`… Pastille de l'admin : commandes `demande` / `payee` / `a_verifier` pas encore vues.
+- Le client connecté ne lit que **ses** commandes (RLS sur l'email du compte) ; l'admin passe par la clé service.
+
+### À faire au lancement (paiement et compte client)
+1. **Stripe** (une fois le SIRET fourni) : créer le compte, mettre `STRIPE_SECRET_KEY` dans Vercel ; créer un point de terminaison webhook vers `https://<domaine>/api/stripe/webhook` avec les événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, et mettre son secret dans `STRIPE_WEBHOOK_SECRET`. **Redéployer** ensuite : la page `/panier` est statique et lit la clé au build.
+2. **Tarif Colissimo** : renseigner `TARIF_COLISSIMO` dans `src/lib/boutique.ts`.
+3. **Compte client** : brancher un service d'envoi d'emails (Resend ou Brevo, sur le nom de domaine) comme SMTP de Supabase, autoriser les inscriptions par email dans Supabase (Authentication), ajouter `https://<domaine>/auth/confirm` aux URL de redirection autorisées, puis mettre `NEXT_PUBLIC_COMPTES_CLIENTS=1` dans Vercel et redéployer. Sans ça, `/compte` affiche « L'espace client ouvre bientôt ».
 
 Point d'attention : les photos produit sont les originaux du téléphone (1,5 à 2,5 Mo). En local sur une connexion lente, l'optimiseur d'images de Next renvoie parfois 504 (délai de 7 s dépassé) ; sur Vercel ça passe. À terme : réduire les photos à l'envoi dans l'admin.
 
-Captures : `docs/screens/refonte-accueil-ordinateur.jpeg`, `refonte-accueil-mobile.jpeg`, `refonte-accueil-creation.jpeg`, `refonte-accueil-services.jpeg`, `refonte-collection-ordinateur.jpeg`, `refonte-produit-ordinateur.jpeg`, `refonte-produit-barre.jpeg`, `refonte-produit-mobile.jpeg`, `refonte-panier-ordinateur.jpeg`, `refonte-panier-mobile.jpeg`.
+Captures : `docs/screens/refonte-accueil-ordinateur.jpeg`, `refonte-accueil-mobile.jpeg`, `refonte-accueil-creation.jpeg`, `refonte-accueil-services.jpeg`, `refonte-collection-ordinateur.jpeg`, `refonte-produit-ordinateur.jpeg`, `refonte-produit-barre.jpeg`, `refonte-produit-mobile.jpeg`, `refonte-panier-ordinateur.jpeg`, `refonte-panier-mobile.jpeg`, `refonte-commande-ordinateur.jpeg`, `refonte-commande-mobile.jpeg`, `refonte-compte-ordinateur.jpeg`.
 
 ---
 
@@ -206,6 +219,10 @@ Reste ouvert :
 pick-sell/
 ├── src/app/
 │   ├── (site)/                   → Nouveau site Ssæa Paris (branche refonte-ssaea) : layout (intro du logo, en-tête, pied), template (fondu), page.tsx (accueil 3 univers)
+│   │   ├── collection/, produit/[id]/, panier/  → Boutique
+│   │   ├── commande/merci/       → Confirmation (demande ou paiement), vide le panier
+│   │   └── compte/               → Espace client (lien email), fermé tant que NEXT_PUBLIC_COMPTES_CLIENTS ≠ 1
+│   ├── auth/confirm/             → Retour du lien de connexion envoyé par email
 │   ├── contact/page.tsx          → Page contact + À propos
 │   ├── horlogerie/               → Univers montres
 │   │   ├── page.tsx              → Catalogue Seiko MOD + Divers + Services
@@ -226,10 +243,13 @@ pick-sell/
 │   │   ├── quotes/               → Config formulaires devis
 │   │   ├── content/              → Blocs de contenu éditables
 │   │   ├── hero-slides/          → Bannières slider
-│   │   └── contacts/             → Infos de contact
+│   │   ├── contacts/             → Infos de contact
+│   │   └── commandes/            → Commandes de la boutique (statuts, note interne, « Marquer payée »)
 │   └── api/
 │       ├── upload/               → Upload images → Supabase Storage
 │       ├── quote-requests/       → Soumission formulaires devis
+│       ├── panier/, commandes/   → Relecture du panier, création des commandes (+ session Stripe)
+│       ├── stripe/webhook/       → Validation des paiements Stripe
 │       └── admin/                → API admin (products, services, configs)
 ```
 
@@ -251,6 +271,8 @@ pick-sell/
 | `contacts` | Infos contact (email/WA/etc.) | ⚠️ Admin OK mais page contact ne l'utilise pas |
 | `product_events` | Tracking clics & visites (V3) | ✅ Insertion publique, lecture admin — alimente `/admin/stats` |
 | `products.sold_*` | Colonnes `sold_at`, `sold_price`, `sold_channel` | ✅ Marquage vente manuelle depuis admin |
+| `orders` | Commandes de la boutique (numéro `SS-…`, statut, client, livraison, montants, adresse, session Stripe, note et « vu » admin) | ✅ Créée le 2026-12-19 (branche refonte-ssaea) |
+| `order_items` | Articles d'une commande (titre et prix figés au moment de la commande) | ✅ Créée le 2026-12-19 |
 
 ### Storage Supabase
 - **Bucket** : `products`
@@ -365,6 +387,9 @@ NEXT_PUBLIC_SITE_NAME=Pick Sell
 NEXT_PUBLIC_VINTED_PROFILE=https://www.vinted.fr/member/your_id   ← À mettre à jour
 NEXT_PUBLIC_WHATSAPP_NUMBER=+33XXXXXXXXX                           ← À mettre à jour
 NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre à jour
+STRIPE_SECRET_KEY=sk_live_...           ← au lancement (sans elle : demandes de commande)
+STRIPE_WEBHOOK_SECRET=whsec_...         ← au lancement, secret du webhook /api/stripe/webhook
+NEXT_PUBLIC_COMPTES_CLIENTS=1           ← au lancement, une fois l'envoi d'emails branché
 ```
 
 ---
@@ -407,6 +432,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
 | 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
 | 2026-12-19 | **Arbitrages tranchés + maquette** : 14 décisions enregistrées (base et admin gardés, Stripe, lien email, Colissimo, configurateur 3D…), logo vectorisé en SVG avec l'aiguille séparée, maquette de 8 écrans à valider (canevas claude.ai). Toujours aucun code du site modifié | `CONTEXTE_PROJET.md`, `public/brand/ssaea-logo.svg` |
+| 2026-12-19 | **Refonte Ssaea, étape 3** : tables `orders` / `order_items` + fonction `valider_paiement_commande` (décompte du stock, idempotente), paiement Stripe Checkout + webhook, demande de commande sans Stripe, page de confirmation, espace client par lien email (codé, fermé jusqu'au lancement), page Commandes de l'admin + pastille, pied de page toujours en bas des pages courtes | `supabase/migrations/20261219120000_commandes.sql`, `src/lib/{stripe,commandes,boutique}.ts`, `src/lib/types/index.ts`, `src/app/api/{commandes,stripe/webhook,admin/orders,admin/notifications}/**`, `src/app/auth/confirm/route.ts`, `src/app/(site)/{layout.tsx,commande,compte,panier}/**`, `src/components/site/{Panier,ConnexionClient,ViderPanier}.tsx`, `src/app/admin/{commandes/page.tsx,layout.tsx}`, `src/styles/admin.css`, `src/proxy.ts` |
 | 2026-12-19 | **Refonte Ssaea, étape 2** : pages Collection (3 catégories en onglets avec compteurs), fiche produit (grille photo / achat collant / volets, ordre photo → achat → volets sur mobile, barre « Ajouter au panier » fixe qui apparaît quand le bouton passe sous l'en-tête), page panier (route `GET /api/panier`), format de prix sans centimes nuls (`formatPrixCourt`), modes de livraison | `src/app/(site)/{collection,produit,panier}/**`, `src/app/api/panier/route.ts`, `src/components/site/{CarteProduit,AchatProduit,Panier,Pied}.tsx`, `src/lib/{boutique,catalogue,product-metadata}.ts`, `src/utils/constants.ts`, `src/app/globals.css` |
 | 2026-12-19 | **Refonte Ssaea, étape 1 (branche `refonte-ssaea`)** : maquette validée ; polices Bodoni Moda + Inter, jetons de couleur, favicon SVG, déclinaisons du logo, groupe `(site)` avec intro du logo, en-tête, pied et fondu entre pages, nouvel accueil (bannière, pilule à 3 univers, réassurance), panier local, ancienne page d'accueil Pick Sell supprimée | `src/app/(site)/*`, `src/app/{layout.tsx,globals.css,icon.svg}`, `src/components/site/*`, `src/components/common/Icon.tsx`, `src/lib/{boutique,catalogue,panier,site}.ts`, `public/brand/*` |
 | 2026-11-07 | **Audit + corrections** (voir « AUDIT DU 2026-11-07 ») : Next 16.4.5, vidéo de la montre phare sur Horlogerie, accueil aux chiffres réels sans l'informatique, fiches produit (mode sombre, mise en forme, SEO, fusion), sitemap / robots, pages admin Messages et Mon compte + pastilles, stats sans robots, emojis → SVG, nettoyage base | `src/app/**`, `src/components/**`, `src/lib/{site,texte,products,product-metadata,robots-ua,admin-notifications}.ts`, `public/videos/*`, `supabase/migrations/20261107120000_nettoyage_restes.sql` |

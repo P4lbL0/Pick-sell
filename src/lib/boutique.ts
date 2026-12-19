@@ -1,5 +1,5 @@
 import type { IconName } from '@/components/common/Icon'
-import type { Product } from '@/lib/types'
+import type { Product, StatutCommande } from '@/lib/types'
 
 /**
  * Les trois catégories de la collection (refonte Ssæa Paris, 2026-12).
@@ -90,3 +90,17 @@ export const SERVICES_ATELIER: { cle: string; titre: string; texte: string; icon
   { cle: 'bracelet', titre: 'Remplacement de bracelet', texte: 'Cuir, acier, caoutchouc ou NATO, avec pose.', icone: 'bracelet' },
   { cle: 'reglage', titre: 'Réglage de la marche', texte: 'Votre montre avance ou retarde : mesure et réglage.', icone: 'clock' },
 ]
+
+/** Libellés des statuts de commande (admin et espace client). */
+export const STATUTS_COMMANDE: Record<StatutCommande, string> = {
+  demande: 'Demande à traiter',
+  attente_paiement: 'En attente de paiement',
+  payee: 'Payée',
+  a_verifier: 'Payée, stock à vérifier',
+  expediee: 'Expédiée',
+  remise: 'Remise en main propre',
+  annulee: 'Annulée',
+}
+
+/** Espace client (lien de connexion par email) : activé au lancement, une fois l'envoi d'emails branché. */
+export const COMPTES_CLIENTS_ACTIFS = process.env.NEXT_PUBLIC_COMPTES_CLIENTS === '1'
