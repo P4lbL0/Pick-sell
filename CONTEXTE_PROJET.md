@@ -62,10 +62,10 @@ Tout se code sur la branche `refonte-ssaea` : `main` (le site en ligne) ne bouge
 | 1 | Fondations + accueil : polices Bodoni Moda / Inter (layout racine), couleurs en jetons Tailwind (`noir`, `ivoire`, `laiton`, `sable`, `brume`, `acier`…), favicon S + aiguille, groupe de routes `src/app/(site)/` (intro du logo une fois par session, en-tête, pied, fondu entre pages), accueil (bannière + pilule Création / Collection / Services avec les vraies photos), panier local (`src/lib/panier.ts`), catalogue (`src/lib/catalogue.ts`), catégories et services (`src/lib/boutique.ts`) | Fait le 2026-12-19 |
 | 2 | Collection `/collection/[categorie]` (`/collection` → `/collection/ssaea`), fiche `/produit/[id]` (volets Description / Livraison, barre panier fixe façon Omega), page `/panier` (prix et stock relus via `GET /api/panier?ids=`, quantités bornées au stock, articles vendus signalés, choix de la livraison, récapitulatif) | Fait le 2026-12-19 |
 | 3 | Commandes : tables `orders` / `order_items` (migration `20261219120000_commandes.sql`), `POST /api/commandes` (prix relus en base), Stripe Checkout + webhook `/api/stripe/webhook` (sans clé Stripe : la commande est enregistrée comme « demande » et la boutique recontacte le client), page `/commande/merci` (vide le panier), espace client `/compte` par lien email (codé, fermé jusqu'au lancement), page **Commandes** de l'admin avec pastille | Fait le 2026-12-19 |
-| 4 | `/creation` + configurateur restylé, `/services` (8 cartes + devis), `/contact` | À faire |
+| 4 | `/creation` (texte à gauche, montre entourée des vraies pièces en stock à droite, 4 étapes), configurateur 3D déplacé sur `/creation/configurateur` et restylé (couleurs de la marque, « Seiko » retiré, hors moteurs de recherche tant que le catalogue est une démo), `/services` (bannière + 8 cartes qui présélectionnent le formulaire de devis, `?besoin=` lu depuis l'accueil), `/contact` refait (contacts de la table `contacts`, formulaire vers Messages) | Fait le 2026-12-19 |
 | 5 | Pages légales, SEO (sitemap, redirections 301 depuis `/horlogerie/**` et `/informatique/**`), suppression des anciennes pages, admin (libellés, caractéristiques), présentation façon Audi | À faire |
 
-Liens du pied de page et de l'en-tête vers des pages des étapes 3 à 5 : en 404 tant que ces étapes ne sont pas faites (normal sur la branche).
+Liens du pied de page vers les pages légales (étape 5) : en 404 tant que l'étape n'est pas faite (normal sur la branche).
 
 Reporté volontairement :
 - volet **Caractéristiques** de la fiche : pas encore de champ en base (la boutique les écrit pour l'instant dans la description longue) → étape 5, avec la saisie dans l'admin ;
@@ -73,6 +73,11 @@ Reporté volontairement :
 - tarif Colissimo : `TARIF_COLISSIMO = null` dans `src/lib/boutique.ts`, affiché « à confirmer » tant que la boutique ne l'a pas donné ;
 - page Commandes de l'admin : compilée et protégée (redirection vers la connexion vérifiée), mais pas vue à l'écran en local faute de session admin sur la machine de test ;
 - parcours complet avec une vraie commande en base (création → admin → « Marquer payée » → stock décompté) : non joué, pour ne pas écrire dans la base de production sans accord. Testé sans écriture : refus serveur (CGV, email, panier vide, nom manquant, article indisponible), webhook fermé sans clés (503), `/auth/confirm` sans jeton → `/compte?lien=invalide`, message d'erreur et redirection du panier (réponse simulée dans le navigateur).
+
+Étape 4, à savoir :
+- le formulaire de devis de `/services` a des champs fixes (service, marque et modèle, problème, nom, email, téléphone), comme sur la maquette : il n'utilise plus la configuration modifiable de l'admin (Devis > formulaires), qui ne sert plus qu'aux anciennes pages jusqu'à leur suppression (étape 5). Les demandes arrivent toujours dans l'admin > Devis (type « Réparation », champs Service / Montre / Problème) ;
+- pas d'envoi de photos dans ce formulaire (il faudrait ouvrir un envoi de fichiers public, avec protection contre les abus) : le texte invite à les envoyer en réponse à l'email de la boutique ;
+- l'ancienne page `/contact` (`src/app/contact/`) est remplacée par celle du nouveau site (même adresse) ; l'ancien configurateur `/horlogerie/configurateur` reste en ligne jusqu'aux redirections de l'étape 5 ; le lien « Voir la montre en 3D » de l'admin Devis pointe déjà vers `/creation/configurateur`.
 
 ### Commandes : comment ça marche
 - **Sans clé Stripe (aujourd'hui)** : le panier envoie une **demande** (email, nom, téléphone facultatif). Statut `demande`, rien n'est décompté. Dans l'admin, « Marquer payée » (règlement reçu hors site) décompte le stock via la fonction SQL `valider_paiement_commande`.
@@ -88,7 +93,7 @@ Reporté volontairement :
 
 Point d'attention : les photos produit sont les originaux du téléphone (1,5 à 2,5 Mo). En local sur une connexion lente, l'optimiseur d'images de Next renvoie parfois 504 (délai de 7 s dépassé) ; sur Vercel ça passe. À terme : réduire les photos à l'envoi dans l'admin.
 
-Captures : `docs/screens/refonte-accueil-ordinateur.jpeg`, `refonte-accueil-mobile.jpeg`, `refonte-accueil-creation.jpeg`, `refonte-accueil-services.jpeg`, `refonte-collection-ordinateur.jpeg`, `refonte-produit-ordinateur.jpeg`, `refonte-produit-barre.jpeg`, `refonte-produit-mobile.jpeg`, `refonte-panier-ordinateur.jpeg`, `refonte-panier-mobile.jpeg`, `refonte-commande-ordinateur.jpeg`, `refonte-commande-mobile.jpeg`, `refonte-compte-ordinateur.jpeg`.
+Captures : `docs/screens/refonte-accueil-ordinateur.jpeg`, `refonte-accueil-mobile.jpeg`, `refonte-accueil-creation.jpeg`, `refonte-accueil-services.jpeg`, `refonte-collection-ordinateur.jpeg`, `refonte-produit-ordinateur.jpeg`, `refonte-produit-barre.jpeg`, `refonte-produit-mobile.jpeg`, `refonte-panier-ordinateur.jpeg`, `refonte-panier-mobile.jpeg`, `refonte-commande-ordinateur.jpeg`, `refonte-commande-mobile.jpeg`, `refonte-compte-ordinateur.jpeg`, `refonte-creation-ordinateur.jpeg`, `refonte-creation-mobile.jpeg`, `refonte-configurateur-ordinateur.jpeg`, `refonte-services-ordinateur.jpeg`, `refonte-services-mobile.jpeg`, `refonte-contact-ordinateur.jpeg` (coordonnées masquées : le dépôt est public).
 
 ---
 
@@ -220,10 +225,11 @@ pick-sell/
 ├── src/app/
 │   ├── (site)/                   → Nouveau site Ssæa Paris (branche refonte-ssaea) : layout (intro du logo, en-tête, pied), template (fondu), page.tsx (accueil 3 univers)
 │   │   ├── collection/, produit/[id]/, panier/  → Boutique
+│   │   ├── creation/             → Univers Création + configurateur/ (3D)
+│   │   ├── services/, contact/   → Atelier (8 cartes + devis), contact
 │   │   ├── commande/merci/       → Confirmation (demande ou paiement), vide le panier
 │   │   └── compte/               → Espace client (lien email), fermé tant que NEXT_PUBLIC_COMPTES_CLIENTS ≠ 1
 │   ├── auth/confirm/             → Retour du lien de connexion envoyé par email
-│   ├── contact/page.tsx          → Page contact + À propos
 │   ├── horlogerie/               → Univers montres
 │   │   ├── page.tsx              → Catalogue Seiko MOD + Divers + Services
 │   │   ├── products/[id]/        → Fiche produit montre
@@ -432,6 +438,7 @@ NEXT_PUBLIC_COMPTES_CLIENTS=1           ← au lancement, une fois l'envoi d'ema
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
 | 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
 | 2026-12-19 | **Arbitrages tranchés + maquette** : 14 décisions enregistrées (base et admin gardés, Stripe, lien email, Colissimo, configurateur 3D…), logo vectorisé en SVG avec l'aiguille séparée, maquette de 8 écrans à valider (canevas claude.ai). Toujours aucun code du site modifié | `CONTEXTE_PROJET.md`, `public/brand/ssaea-logo.svg` |
+| 2026-12-19 | **Refonte Ssaea, étape 4** : page Création (vraies pièces en stock autour d'une montre, flottaison légère coupée si moins d'animations), configurateur 3D sur `/creation/configurateur` aux couleurs Ssæa, page Services (8 cartes reliées au formulaire de devis), nouvelle page Contact (contacts de l'admin, formulaire vers Messages), ancienne page contact supprimée, lien admin du configurateur mis à jour | `src/app/(site)/{creation,services,contact}/**`, `src/components/site/{DevisAtelier,FormulaireContact}.tsx`, `src/components/configurateur/Configurateur.tsx`, `src/lib/{catalogue,contacts}.ts`, `src/app/globals.css`, `src/components/admin/QuoteRequestTable.tsx`, `src/app/contact/*` (supprimé) |
 | 2026-12-19 | **Refonte Ssaea, étape 3** : tables `orders` / `order_items` + fonction `valider_paiement_commande` (décompte du stock, idempotente), paiement Stripe Checkout + webhook, demande de commande sans Stripe, page de confirmation, espace client par lien email (codé, fermé jusqu'au lancement), page Commandes de l'admin + pastille, pied de page toujours en bas des pages courtes | `supabase/migrations/20261219120000_commandes.sql`, `src/lib/{stripe,commandes,boutique}.ts`, `src/lib/types/index.ts`, `src/app/api/{commandes,stripe/webhook,admin/orders,admin/notifications}/**`, `src/app/auth/confirm/route.ts`, `src/app/(site)/{layout.tsx,commande,compte,panier}/**`, `src/components/site/{Panier,ConnexionClient,ViderPanier}.tsx`, `src/app/admin/{commandes/page.tsx,layout.tsx}`, `src/styles/admin.css`, `src/proxy.ts` |
 | 2026-12-19 | **Refonte Ssaea, étape 2** : pages Collection (3 catégories en onglets avec compteurs), fiche produit (grille photo / achat collant / volets, ordre photo → achat → volets sur mobile, barre « Ajouter au panier » fixe qui apparaît quand le bouton passe sous l'en-tête), page panier (route `GET /api/panier`), format de prix sans centimes nuls (`formatPrixCourt`), modes de livraison | `src/app/(site)/{collection,produit,panier}/**`, `src/app/api/panier/route.ts`, `src/components/site/{CarteProduit,AchatProduit,Panier,Pied}.tsx`, `src/lib/{boutique,catalogue,product-metadata}.ts`, `src/utils/constants.ts`, `src/app/globals.css` |
 | 2026-12-19 | **Refonte Ssaea, étape 1 (branche `refonte-ssaea`)** : maquette validée ; polices Bodoni Moda + Inter, jetons de couleur, favicon SVG, déclinaisons du logo, groupe `(site)` avec intro du logo, en-tête, pied et fondu entre pages, nouvel accueil (bannière, pilule à 3 univers, réassurance), panier local, ancienne page d'accueil Pick Sell supprimée | `src/app/(site)/*`, `src/app/{layout.tsx,globals.css,icon.svg}`, `src/components/site/*`, `src/components/common/Icon.tsx`, `src/lib/{boutique,catalogue,panier,site}.ts`, `public/brand/*` |

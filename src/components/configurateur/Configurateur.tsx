@@ -133,13 +133,13 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
   }
 
   return (
-    <div ref={racine} className="bg-[#120b06] [--en-tete:77px]">
+    <div ref={racine} className="bg-noir [--en-tete:64px]">
       <div className="max-w-7xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_420px]">
         {/* ── Scène 3D ── */}
         <section
           aria-label="Aperçu 3D de la montre"
           className="sticky top-[var(--en-tete)] z-20 h-[42svh] min-h-[260px] lg:h-[calc(100svh-var(--en-tete))] overflow-hidden"
-          style={{ background: 'radial-gradient(ellipse at 50% 42%, #3a2413 0%, #1c1009 45%, #0d0704 100%)' }}
+          style={{ background: 'radial-gradient(ellipse at 50% 42%, #2A261F 0%, #161514 50%, #0E0E0F 100%)' }}
         >
           <Visionneuse
             config={config}
@@ -151,15 +151,15 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
 
           {chargement.etat === 'chargement' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
-              <p className="text-amber-100/80 text-sm">Chargement de la montre 3D</p>
+              <p className="text-ivoire-clair/80 text-sm">Chargement de la montre 3D</p>
               <div className="w-40 h-1 rounded-full bg-white/10 overflow-hidden">
-                <div className="h-full bg-amber-400 transition-[width] duration-200" style={{ width: `${Math.round(chargement.progression * 100)}%` }} />
+                <div className="h-full bg-laiton transition-[width] duration-200" style={{ width: `${Math.round(chargement.progression * 100)}%` }} />
               </div>
             </div>
           )}
           {chargement.etat === 'erreur' && (
             <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-              <p className="text-amber-100/80 text-sm max-w-xs">
+              <p className="text-ivoire-clair/80 text-sm max-w-xs">
                 La 3D ne peut pas s&apos;afficher sur cet appareil. Vous pouvez tout de même composer votre montre ci-dessous.
               </p>
             </div>
@@ -167,11 +167,11 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
 
           {/* Commandes posées sur la scène */}
           <div className="absolute top-3 left-4 right-4 flex items-start justify-between gap-3 pointer-events-none">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-amber-200/70">Atelier sur mesure</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-laiton">Atelier sur mesure</p>
             <button
               type="button"
               onClick={() => setRecentrer((n) => n + 1)}
-              className="pointer-events-auto text-xs text-amber-100/80 hover:text-white border border-white/15 hover:border-white/30 rounded-full px-3 py-1 transition"
+              className="pointer-events-auto text-xs text-ivoire-clair/80 hover:text-ivoire-clair border border-ivoire-clair/20 hover:border-ivoire-clair/40 rounded-full px-3 py-1.5 transition"
             >
               Recentrer
             </button>
@@ -179,7 +179,7 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
 
           <div className="absolute inset-x-0 bottom-0 px-4 pb-3 pt-8 bg-gradient-to-t from-black/60 to-transparent">
             <div className="flex items-center gap-3">
-              <label htmlFor="eclatement" className="text-xs font-semibold text-amber-100 whitespace-nowrap">
+              <label htmlFor="eclatement" className="text-xs font-semibold text-ivoire-clair whitespace-nowrap">
                 Vue éclatée
               </label>
               <input
@@ -189,36 +189,36 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
                 max={100}
                 value={Math.round(eclatement * 100)}
                 onChange={(e) => setEclatement(Number(e.target.value) / 100)}
-                className="flex-1 accent-amber-400 h-6 cursor-pointer"
+                className="flex-1 accent-[#C2A56E] h-6 cursor-pointer"
               />
             </div>
-            <p className="mt-1 text-[11px] text-stone-300/80">
+            <p className="mt-1 text-[11px] text-pierre-claire">
               Glissez pour tourner la montre, touchez une pièce pour la modifier.
             </p>
           </div>
         </section>
 
         {/* ── Panneau des choix ── */}
-        <section className="relative z-10 bg-white text-stone-900 lg:min-h-[calc(100svh-var(--en-tete))] flex flex-col">
+        <section className="relative z-10 bg-ivoire text-encre lg:min-h-[calc(100svh-var(--en-tete))] flex flex-col">
           {CATALOGUE_DEMO && (
-            <p className="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs px-5 py-2.5">
+            <p className="bg-sable/70 border-b border-sable text-laiton-fonce text-xs px-5 py-2.5">
               <strong className="font-semibold">Démo.</strong> Pièces, teintes et prix d&apos;exemple, en attendant le catalogue de la boutique.
             </p>
           )}
 
-          <div className="px-5 pt-5 pb-4 flex items-end justify-between gap-4 border-b border-stone-100">
+          <div className="px-5 pt-5 pb-4 flex items-end justify-between gap-4 border-b border-encre/10">
             <div>
-              <h1 className="text-2xl font-black tracking-tight">Créez votre montre</h1>
-              <p className="text-sm text-stone-500 mt-0.5">Seiko mod, montée et réglée à la main</p>
+              <h1 className="font-display text-3xl leading-tight">Créez votre montre</h1>
+              <p className="text-sm text-pierre mt-1">Montée et réglée à la main, à l&apos;atelier</p>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-black tabular-nums" aria-live="polite">{formaterPrix(total)}</p>
-              <p className="text-[11px] text-stone-500">{CATALOGUE_DEMO ? "prix d'exemple" : 'prix indicatif'}</p>
+              <p className="text-2xl font-semibold tabular-nums" aria-live="polite">{formaterPrix(total)}</p>
+              <p className="text-[11px] text-pierre">{CATALOGUE_DEMO ? "prix d'exemple" : 'prix indicatif'}</p>
             </div>
           </div>
 
           {/* Onglets des pièces */}
-          <nav aria-label="Pièces de la montre" className="border-b border-stone-100">
+          <nav aria-label="Pièces de la montre" className="border-b border-encre/10">
             <ul className="flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] lg:flex-wrap">
               {PIECES.map((p) => {
                 const actif = p.id === piece
@@ -229,10 +229,10 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
                       onClick={() => ouvrirPiece(p.id, false)}
                       aria-current={actif ? 'true' : undefined}
                       className={`text-left rounded-xl border px-3 py-2 transition ${
-                        actif ? 'border-amber-500 bg-amber-50' : 'border-stone-200 hover:border-stone-300'
+                        actif ? 'border-encre bg-white' : 'border-encre/15 hover:border-encre/40'
                       }`}
                     >
-                      <span className="block text-[11px] uppercase tracking-wide text-stone-500">{p.nom}</span>
+                      <span className="block text-[11px] uppercase tracking-wide text-pierre">{p.nom}</span>
                       <span className="block text-sm font-semibold whitespace-nowrap">{nomOption(p.id, config[p.id])}</span>
                     </button>
                   </li>
@@ -243,7 +243,7 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
 
           {/* Choix de la pièce ouverte */}
           <div ref={zoneChoix} className="px-5 py-5 scroll-mt-[calc(42svh+var(--en-tete))] lg:scroll-mt-[var(--en-tete)]">
-            <h2 className="text-base font-bold mb-3">{pieceCourante.titre}</h2>
+            <h2 className="text-base font-semibold mb-3">{pieceCourante.titre}</h2>
             <ListeOptions reglage={piece} config={config} onChoisir={changer} />
 
             {piece === 'chiffres' && config.chiffres !== 'index' && (
@@ -253,9 +253,9 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
               </div>
             )}
 
-            {remarque(config, piece) && <p className="mt-3 text-xs text-stone-500">{remarque(config, piece)}</p>}
+            {remarque(config, piece) && <p className="mt-3 text-xs text-pierre">{remarque(config, piece)}</p>}
             {avis && (
-              <p role="status" className="mt-3 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <p role="status" className="mt-3 text-xs text-laiton-fonce bg-sable/60 border border-sable rounded-lg px-3 py-2">
                 {avis}
               </p>
             )}
@@ -265,12 +265,12 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
                 <button
                   type="button"
                   onClick={() => ouvrirPiece(PIECES[PIECES.findIndex((p) => p.id === piece) + 1].id, false)}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-800"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-laiton-fonce hover:text-encre"
                 >
                   Pièce suivante : {PIECES[PIECES.findIndex((p) => p.id === piece) + 1].nom} <Chevron />
                 </button>
               ) : (
-                <button type="button" onClick={commander} className="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-800">
+                <button type="button" onClick={commander} className="inline-flex items-center gap-1 text-sm font-semibold text-laiton-fonce hover:text-encre">
                   Voir le récapitulatif <Chevron />
                 </button>
               )}
@@ -278,53 +278,53 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
           </div>
 
           {/* Récapitulatif et envoi */}
-          <div ref={zoneEnvoi} className="mt-auto border-t border-stone-100 px-5 py-5 bg-stone-50 scroll-mt-[calc(42svh+var(--en-tete))] lg:scroll-mt-[var(--en-tete)]">
+          <div ref={zoneEnvoi} className="mt-auto border-t border-encre/10 px-5 py-5 bg-white/60 scroll-mt-[calc(42svh+var(--en-tete))] lg:scroll-mt-[var(--en-tete)]">
             {etape === 'envoye' ? (
               <div className="text-center py-6">
                 <p className="text-lg font-bold">Configuration envoyée</p>
-                <p className="text-sm text-stone-600 mt-1">Nous étudions votre montre et revenons vers vous sous 48 h avec un devis.</p>
+                <p className="text-sm text-pierre mt-1">Nous étudions votre montre et revenons vers vous sous 48 h avec un devis.</p>
                 <button
                   type="button"
                   onClick={() => setEtape('choix')}
-                  className="mt-4 text-sm font-semibold text-amber-700 hover:text-amber-800"
+                  className="mt-4 text-sm font-semibold text-laiton-fonce hover:text-encre"
                 >
                   Composer une autre montre
                 </button>
               </div>
             ) : (
               <>
-                <h2 className="text-base font-bold mb-3">Votre montre</h2>
-                <dl className="text-sm divide-y divide-stone-200/70">
+                <h2 className="text-base font-semibold mb-3">Votre montre</h2>
+                <dl className="text-sm divide-y divide-encre/10">
                   <div className="flex justify-between gap-4 py-1.5">
-                    <dt className="text-stone-500">Montre de base montée</dt>
+                    <dt className="text-pierre">Montre de base montée</dt>
                     <dd className="tabular-nums">{formaterPrix(PRIX_BASE)}</dd>
                   </div>
                   {recapitulatif(config).map((l) => (
                     <div key={l.libelle} className="flex justify-between gap-4 py-1.5">
-                      <dt className="text-stone-500">{l.libelle}</dt>
+                      <dt className="text-pierre">{l.libelle}</dt>
                       <dd className="text-right">
                         {l.valeur}
-                        <span className="block text-[11px] text-stone-500 tabular-nums">{formaterSupplement(l.supplement)}</span>
+                        <span className="block text-[11px] text-pierre tabular-nums">{formaterSupplement(l.supplement)}</span>
                       </dd>
                     </div>
                   ))}
                   <div className="flex justify-between gap-4 pt-2.5">
-                    <dt className="font-bold">Total</dt>
-                    <dd className="font-black tabular-nums">{formaterPrix(total)}</dd>
+                    <dt className="font-semibold">Total</dt>
+                    <dd className="font-semibold tabular-nums">{formaterPrix(total)}</dd>
                   </div>
                 </dl>
-                <p className="text-[11px] text-stone-500 mt-2">Prix indicatif, confirmé sur le devis. Aucun paiement à cette étape.</p>
+                <p className="text-[11px] text-pierre mt-2">Prix indicatif, confirmé sur le devis. Aucun paiement à cette étape.</p>
 
                 {etape === 'choix' ? (
                   <div className="mt-4 flex flex-col gap-2">
                     <button
                       type="button"
                       onClick={commander}
-                      className="w-full px-6 py-3.5 bg-amber-500 text-amber-950 font-bold rounded-xl hover:bg-amber-400 transition"
+                      className="w-full min-h-13 px-6 py-3.5 bg-encre text-ivoire-clair font-medium rounded-full hover:opacity-90 transition"
                     >
                       Demander le devis de cette montre
                     </button>
-                    <button type="button" onClick={copierLien} className="text-sm text-stone-600 hover:text-stone-900 py-1">
+                    <button type="button" onClick={copierLien} className="text-sm text-pierre hover:text-encre py-1">
                       {lienCopie ? 'Lien copié' : 'Copier le lien de cette montre'}
                     </button>
                   </div>
@@ -335,17 +335,17 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
             )}
           </div>
 
-          <p className="px-5 py-3 text-[11px] text-stone-500 border-t border-stone-100">
+          <p className="px-5 py-3 text-[11px] text-pierre border-t border-encre/10">
             Modèle 3D modifié d&apos;après un{' '}
-            <a className="underline hover:text-stone-700" href="https://sketchfab.com/3d-models/rolex-datejust-9ad3e4c91e91405d9fc526c8ef496d0e" target="_blank" rel="noopener noreferrer">
+            <a className="underline hover:text-encre" href="https://sketchfab.com/3d-models/rolex-datejust-9ad3e4c91e91405d9fc526c8ef496d0e" target="_blank" rel="noopener noreferrer">
               modèle
             </a>{' '}
             de{' '}
-            <a className="underline hover:text-stone-700" href="https://sketchfab.com/YevhenArtamonov" target="_blank" rel="noopener noreferrer">
+            <a className="underline hover:text-encre" href="https://sketchfab.com/YevhenArtamonov" target="_blank" rel="noopener noreferrer">
               Yevhen Artamonov
             </a>
             , licence{' '}
-            <a className="underline hover:text-stone-700" href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
+            <a className="underline hover:text-encre" href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
               CC BY 4.0
             </a>
             .
@@ -355,15 +355,15 @@ export default function Configurateur({ initiale }: { initiale: Configuration })
 
       {/* Téléphone : le prix reste sous les yeux pendant les choix */}
       {etape === 'choix' && !recapAtteint && (
-        <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-3">
+        <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-ivoire/95 backdrop-blur border-t border-encre/10 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] flex items-center gap-3">
           <div className="min-w-0">
-            <p className="text-lg font-black tabular-nums leading-tight text-stone-900">{formaterPrix(total)}</p>
-            <p className="text-[11px] text-stone-500 leading-tight">{CATALOGUE_DEMO ? "prix d'exemple" : 'prix indicatif'}</p>
+            <p className="text-lg font-semibold tabular-nums leading-tight text-encre">{formaterPrix(total)}</p>
+            <p className="text-[11px] text-pierre leading-tight">{CATALOGUE_DEMO ? "prix d'exemple" : 'prix indicatif'}</p>
           </div>
           <button
             type="button"
             onClick={commander}
-            className="ml-auto px-5 py-3 bg-amber-500 text-amber-950 font-bold rounded-xl hover:bg-amber-400 transition text-sm"
+            className="ml-auto px-5 py-3 bg-encre text-ivoire-clair font-medium rounded-full hover:opacity-90 transition text-sm"
           >
             Demander le devis
           </button>
@@ -401,30 +401,30 @@ function ListeOptions({
             onClick={() => onChoisir(reglage, o.id)}
             className={`flex items-center gap-3 text-left rounded-xl border px-3 transition ${compact ? 'py-2' : 'py-2.5'} ${
               actif
-                ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-500'
+                ? 'border-encre bg-white ring-1 ring-encre'
                 : bloque
-                  ? 'border-stone-100 opacity-50 cursor-not-allowed'
-                  : 'border-stone-200 hover:border-stone-400'
+                  ? 'border-encre/10 opacity-50 cursor-not-allowed'
+                  : 'border-encre/15 bg-white/50 hover:border-encre/40'
             }`}
           >
             {teintes ? (
               <Pastille teinte={o as Teinte} />
             ) : (
-              <span className={actif ? 'text-amber-700' : 'text-stone-600'}>
+              <span className={actif ? 'text-laiton-fonce' : 'text-pierre'}>
                 <Picto reglage={reglage} option={o.id} />
               </span>
             )}
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-semibold leading-tight">{o.nom}</span>
               {bloque ? (
-                <span className="block text-[11px] text-stone-500 leading-snug">{bloque}</span>
+                <span className="block text-[11px] text-pierre leading-snug">{bloque}</span>
               ) : teintes ? (
-                <span className="block text-xs text-stone-500 tabular-nums">{formaterSupplement(o.supplement)}</span>
+                <span className="block text-xs text-pierre tabular-nums">{formaterSupplement(o.supplement)}</span>
               ) : (
-                o.detail && <span className="block text-xs text-stone-500 leading-snug">{o.detail}</span>
+                o.detail && <span className="block text-xs text-pierre leading-snug">{o.detail}</span>
               )}
             </span>
-            {!teintes && <span className="text-xs text-stone-500 tabular-nums whitespace-nowrap">{formaterSupplement(o.supplement)}</span>}
+            {!teintes && <span className="text-xs text-pierre tabular-nums whitespace-nowrap">{formaterSupplement(o.supplement)}</span>}
           </button>
         )
       })}
@@ -475,17 +475,17 @@ function FormulaireDevis({
     }
   }
 
-  const champ = 'w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent'
+  const champ = 'w-full rounded-xl border border-encre/20 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-laiton focus:border-transparent'
   return (
     <form onSubmit={envoyer} className="mt-5 grid gap-3">
-      <h3 className="text-base font-bold">Vos coordonnées</h3>
+      <h3 className="text-base font-semibold">Vos coordonnées</h3>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <label className="grid gap-1 text-sm">
-          <span>Nom <span className="text-amber-700">*</span></span>
+          <span>Nom <span className="text-laiton-fonce">*</span></span>
           <input name="name" required autoComplete="name" className={champ} />
         </label>
         <label className="grid gap-1 text-sm">
-          <span>E-mail <span className="text-amber-700">*</span></span>
+          <span>E-mail <span className="text-laiton-fonce">*</span></span>
           <input name="email" type="email" required autoComplete="email" className={champ} />
         </label>
         <label className="grid gap-1 text-sm">
@@ -501,17 +501,17 @@ function FormulaireDevis({
         <span>Message</span>
         <textarea name="message" rows={3} placeholder="Une précision, une inspiration..." className={champ} />
       </label>
-      <p className="text-[11px] text-stone-500">Vos coordonnées servent uniquement à vous répondre au sujet de ce devis.</p>
+      <p className="text-[11px] text-pierre">Vos coordonnées servent uniquement à vous répondre au sujet de ce devis.</p>
       {erreur && <p role="alert" className="text-sm text-red-700">{erreur}</p>}
       <div className="flex flex-col gap-2">
         <button
           type="submit"
           disabled={envoi}
-          className="w-full px-6 py-3.5 bg-amber-500 text-amber-950 font-bold rounded-xl hover:bg-amber-400 disabled:opacity-60 transition"
+          className="w-full min-h-13 px-6 py-3.5 bg-encre text-ivoire-clair font-medium rounded-full hover:opacity-90 disabled:opacity-60 transition"
         >
           {envoi ? 'Envoi…' : 'Envoyer ma configuration'}
         </button>
-        <button type="button" onClick={onAnnuler} className="text-sm text-stone-600 hover:text-stone-900 py-1">
+        <button type="button" onClick={onAnnuler} className="text-sm text-pierre hover:text-encre py-1">
           Revenir aux choix
         </button>
       </div>

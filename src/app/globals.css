@@ -339,6 +339,10 @@ body {
 @keyframes ss-apparition { from { opacity: 0; transform: translateY(8px); } }
 .ss-apparition { animation: ss-apparition .3s ease both; }
 
+/* Pièces de la page Création : légère flottaison décalée */
+@keyframes ss-flotte { 50% { transform: translateY(-8px); } }
+.ss-flotte { animation: ss-flotte 6s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
-  .ss-fondu-page, .ss-intro, .ss-intro-logo, .ss-intro-aiguille, .ss-revele, .ss-trotteuse, .ss-apparition { animation: none; }
+  .ss-fondu-page, .ss-intro, .ss-intro-logo, .ss-intro-aiguille, .ss-revele, .ss-trotteuse, .ss-apparition, .ss-flotte { animation: none; }
 }

@@ -91,3 +91,56 @@ export async function getProduitsParIds(ids: string[]): Promise<ProduitCarte[]> 
   }
   return (data ?? []) as ProduitCarte[]
 }
+
+export interface VisuelsAtelier {
+  /** Une montre de la collection Ssæa, au centre de la composition Création. */
+  montre: ProduitCarte | null
+  /** Jusqu'à six pièces en stock, chacune avec un nom générique (Cadran, Mouvement…). */
+  pieces: { nom: string; produit: ProduitCarte }[]
+  /** Une photo de mouvement pour la bannière Services. */
+  atelier: ProduitCarte | null
+}
+
+// Nom affiché sous chaque pièce : générique, pour ne pas reprendre les titres de la base
+const TYPES_PIECE: [RegExp, string][] = [
+  [/cadran/i, 'Cadran'],
+  [/mouvement/i, 'Mouvement'],
+  [/bo[iî]tier/i, 'Boîtier'],
+  [/bracelet/i, 'Bracelet'],
+  [/rotor/i, 'Rotor'],
+  [/disque/i, 'Disque de date'],
+  [/balancier/i, 'Balancier'],
+]
+
+/** Photos des pièces détachées en stock, pour les pages Création et Services. */
+export const getVisuelsAtelier = cache(async (): Promise<VisuelsAtelier> => {
+  const { data } = await supabase
+    .from('products')
+    .select(CHAMPS_CARTE)
+    .eq('universe', 'horlogerie')
+    .in('category', ['accessories', 'seiko-mod'])
+    .gt('stock', 0)
+    .not('image_url', 'is', null)
+    .neq('image_url', '')
+    .order('created_at', { ascending: false })
+    .limit(60)
+  const produits = (data ?? []) as ProduitCarte[]
+  const accessoires = produits.filter(p => p.category === 'accessories')
+
+  // Une pièce de chaque type tant que possible, dans l'ordre de TYPES_PIECE
+  const pieces: VisuelsAtelier['pieces'] = []
+  const pris = new Set<string>()
+  for (const [motif, nom] of TYPES_PIECE) {
+    const p = accessoires.find(a => !pris.has(a.id) && motif.test(a.title))
+    if (p && pieces.length < 6) {
+      pieces.push({ nom, produit: p })
+      pris.add(p.id)
+    }
+  }
+
+  return {
+    montre: produits.find(p => p.category === 'seiko-mod') ?? null,
+    pieces,
+    atelier: accessoires.find(a => /mouvement/i.test(a.title)) ?? accessoires[0] ?? null,
+  }
+})

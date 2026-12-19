@@ -29,7 +29,7 @@ const TYPE_LABELS: Record<string, string> = {
   buyback: 'Reprise',
 }
 
-/** Demande envoyée par le configurateur 3D (page /horlogerie/configurateur). */
+/** Demande envoyée par le configurateur 3D (page /creation/configurateur). */
 function estConfigurateur(req: QuoteRequest) {
   return req.data?.source === 'configurateur' && typeof req.data.configuration === 'string'
 }
@@ -171,7 +171,7 @@ export default function QuoteRequestTable({
                             </div>
                           </div>
                           <a
-                            href={`/horlogerie/configurateur?c=${encodeURIComponent(String(req.data.configuration))}`}
+                            href={`/creation/configurateur?c=${encodeURIComponent(String(req.data.configuration))}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-primary"
