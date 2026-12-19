@@ -11,3 +11,6 @@ export const SITE_URL = (
  * ni listées dans le sitemap. Repasser à true pour le réafficher.
  */
 export const INFORMATIQUE_VISIBLE = false
+
+/** Clé de session : animation d'arrivée (logo) déjà vue. */
+export const CLE_INTRO = 'ssaea-intro'

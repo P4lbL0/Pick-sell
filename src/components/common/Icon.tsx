@@ -21,19 +21,37 @@ const PATHS = {
   euro: 'M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10',
   clipboard: 'M9 3h6v3H9zM9 4.5H6V21h12V4.5h-3M9 12h6M9 16h4',
   zap: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  // Refonte Ssæa Paris
+  compte: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM20 21a8 8 0 0 0-16 0',
+  sac: 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0',
+  battery: 'M6 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M8 10v4M11 10v4',
+  verre: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 9.5l2.5-2.5M8.5 13l5-5',
+  goutte: 'M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z',
+  maillons: 'M8 3h8v5H8zM8 16h8v5H8zM9 8v8M15 8v8',
+  bracelet: 'M7 2h10l-1 5H8zM8 17h8l1 5H7zM6 7h12v10H6z',
+  fleche: 'M5 12h14M13 6l6 6-6 6',
+  chevron: 'm6 9 6 6 6-6',
+  camion: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',
+  repere: 'M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  carte: 'M3 5h18v14H3zM3 10h18',
+  retour: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',
+  cadenas: 'M4 11h16v10H4zM8 11V7a4 4 0 0 1 8 0v4',
+  envoi: 'M12 16V4M7 9l5-5 5 5M5 20h14',
+  moins: 'M5 12h14',
+  plus: 'M12 5v14M5 12h14',
 } as const
 
 export type IconName = keyof typeof PATHS
 
 /** Icônes du site public (trait, couleur héritée du texte). */
-export function Icon({ name, className = 'w-5 h-5' }: { name: IconName; className?: string }) {
+export function Icon({ name, className = 'w-5 h-5', epaisseur = 1.8 }: { name: IconName; className?: string; epaisseur?: number }) {
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.8}
+      strokeWidth={epaisseur}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

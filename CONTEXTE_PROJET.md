@@ -3,9 +3,9 @@
 
 ---
 
-## RETOURS DE LA BOUTIQUE DU 2026-12-19 — refonte en Ssaea Paris (maquette faite, rien de codé)
+## RETOURS DE LA BOUTIQUE DU 2026-12-19 — refonte en Ssaea Paris (maquette validée, code en cours sur la branche `refonte-ssaea`)
 
-La boutique a envoyé un PDF de 12 pages (« modif site ssaea »). Consigne d'Angelos : **repartir de zéro**, ne pas s'attacher au design actuel. Questionnaire « Arbitrages refonte Ssaea » répondu le 2026-12-19 ; **maquette à valider avant d'écrire le code** : canevas claude.ai « Maquette Ssaea Paris » (https://claude.ai/artifact/P8FxoGfwZuDVCd18XLfm1H, privé).
+La boutique a envoyé un PDF de 12 pages (« modif site ssaea »). Consigne d'Angelos : **repartir de zéro**, ne pas s'attacher au design actuel. Questionnaire « Arbitrages refonte Ssaea » répondu le 2026-12-19 ; **maquette validée le 2026-12-19** : canevas claude.ai « Maquette Ssaea Paris » (https://claude.ai/artifact/P8FxoGfwZuDVCd18XLfm1H, privé).
 
 ### Décisions du questionnaire (2026-12-19)
 | Sujet | Décision |
@@ -53,6 +53,23 @@ Ce que font vraiment les sites de référence (vus le 2026-12-19, captures local
 Maquette (8 écrans) : accueil (animation du logo, grille + S à aiguille en fond, titre avec 3 animations et 3 coloris en réglages, pilule Création / Collection / Services avec 3 fonds : sable, ivoire, bleu-gris), collection en 3 onglets avec les vrais produits, fiche produit (accordéons, barre panier façon Omega), panier (livraison, compte facultatif, paiement Stripe, CGV), Création (façon Yan's Mode), Services (8 cartes + formulaire de devis), planche du logo, storyboard de la présentation façon Audi. Typo : Bodoni Moda (titres) + Inter (texte) ; noir #0E0E0F, ivoire #F5F1EA, laiton #C2A56E.
 
 Repéré en préparant la maquette : plusieurs fiches « Montres diverses » ont une description qui commence par « -60% nouveaux utilisateurs shein » (texte copié, visible sur le site actuel).
+
+### Avancement du code (branche `refonte-ssaea`)
+Tout se code sur la branche `refonte-ssaea` : `main` (le site en ligne) ne bouge pas jusqu'à la bascule. Chaque push de la branche donne un aperçu Vercel.
+
+| Étape | Contenu | État |
+|-------|---------|------|
+| 1 | Fondations + accueil : polices Bodoni Moda / Inter (layout racine), couleurs en jetons Tailwind (`noir`, `ivoire`, `laiton`, `sable`, `brume`, `acier`…), favicon S + aiguille, groupe de routes `src/app/(site)/` (intro du logo une fois par session, en-tête, pied, fondu entre pages), accueil (bannière + pilule Création / Collection / Services avec les vraies photos), panier local (`src/lib/panier.ts`), catalogue (`src/lib/catalogue.ts`), catégories et services (`src/lib/boutique.ts`) | Fait le 2026-12-19 |
+| 2 | Collection `/collection/[categorie]`, fiche `/produit/[id]` (accordéons, barre panier façon Omega), page `/panier` | À faire |
+| 3 | Commandes : table + Stripe Checkout + webhook (sans clés Stripe : la commande est enregistrée comme demande), compte client par lien email, page Commandes de l'admin | À faire |
+| 4 | `/creation` + configurateur restylé, `/services` (8 cartes + devis), `/contact` | À faire |
+| 5 | Pages légales, SEO (sitemap, redirections 301 depuis `/horlogerie/**` et `/informatique/**`), suppression des anciennes pages, admin (libellés, caractéristiques), présentation façon Audi | À faire |
+
+Liens du pied de page et de l'en-tête vers des pages des étapes 2 à 5 : en 404 tant que ces étapes ne sont pas faites (normal sur la branche).
+
+Point d'attention : les photos produit sont les originaux du téléphone (1,5 à 2,5 Mo). En local sur une connexion lente, l'optimiseur d'images de Next renvoie parfois 504 (délai de 7 s dépassé) ; sur Vercel ça passe. À terme : réduire les photos à l'envoi dans l'admin.
+
+Captures : `docs/screens/refonte-accueil-ordinateur.jpeg`, `refonte-accueil-mobile.jpeg`, `refonte-accueil-creation.jpeg`, `refonte-accueil-services.jpeg`.
 
 ---
 
@@ -182,7 +199,7 @@ Reste ouvert :
 ```
 pick-sell/
 ├── src/app/
-│   ├── page.tsx                  → Landing page (choix univers)
+│   ├── (site)/                   → Nouveau site Ssæa Paris (branche refonte-ssaea) : layout (intro du logo, en-tête, pied), template (fondu), page.tsx (accueil 3 univers)
 │   ├── contact/page.tsx          → Page contact + À propos
 │   ├── horlogerie/               → Univers montres
 │   │   ├── page.tsx              → Catalogue Seiko MOD + Divers + Services
@@ -384,6 +401,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
 | 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
 | 2026-12-19 | **Arbitrages tranchés + maquette** : 14 décisions enregistrées (base et admin gardés, Stripe, lien email, Colissimo, configurateur 3D…), logo vectorisé en SVG avec l'aiguille séparée, maquette de 8 écrans à valider (canevas claude.ai). Toujours aucun code du site modifié | `CONTEXTE_PROJET.md`, `public/brand/ssaea-logo.svg` |
+| 2026-12-19 | **Refonte Ssaea, étape 1 (branche `refonte-ssaea`)** : maquette validée ; polices Bodoni Moda + Inter, jetons de couleur, favicon SVG, déclinaisons du logo, groupe `(site)` avec intro du logo, en-tête, pied et fondu entre pages, nouvel accueil (bannière, pilule à 3 univers, réassurance), panier local, ancienne page d'accueil Pick Sell supprimée | `src/app/(site)/*`, `src/app/{layout.tsx,globals.css,icon.svg}`, `src/components/site/*`, `src/components/common/Icon.tsx`, `src/lib/{boutique,catalogue,panier,site}.ts`, `public/brand/*` |
 | 2026-11-07 | **Audit + corrections** (voir « AUDIT DU 2026-11-07 ») : Next 16.4.5, vidéo de la montre phare sur Horlogerie, accueil aux chiffres réels sans l'informatique, fiches produit (mode sombre, mise en forme, SEO, fusion), sitemap / robots, pages admin Messages et Mon compte + pastilles, stats sans robots, emojis → SVG, nettoyage base | `src/app/**`, `src/components/**`, `src/lib/{site,texte,products,product-metadata,robots-ua,admin-notifications}.ts`, `public/videos/*`, `supabase/migrations/20261107120000_nettoyage_restes.sql` |
 
 ---

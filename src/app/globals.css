@@ -12,14 +12,29 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bodoni), Georgia, serif;
+
+  /* Charte Ssæa Paris (maquette validée le 2026-12-19) */
+  --color-noir: #0E0E0F;
+  --color-noir-doux: #1A1918;
+  --color-encre: #141414;
+  --color-ivoire: #F5F1EA;
+  --color-ivoire-clair: #F3EEE4;
+  --color-laiton: #C2A56E;
+  --color-laiton-fonce: #6E5527;
+  --color-sable: #E6DCC8;
+  --color-brume: #DCE3EA;
+  --color-brume-claire: #EEF1F4;
+  --color-acier: #2C4A6E;
+  --color-pierre: #5C574F;
+  --color-pierre-claire: #C9C3B8;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   /* Les animations d'entrée latérales ne doivent jamais créer de scroll horizontal */
   overflow-x: clip;
 }
@@ -271,4 +286,56 @@ body {
   opacity: 0.35;
   mix-blend-mode: overlay;
   border-radius: inherit;
+}
+
+/* ═════════════════════════════════════════
+   SITE SSÆA PARIS (refonte 2026-12)
+   Animé là où on regarde (arrivée, titre, aiguille du fond), rien ailleurs.
+═════════════════════════════════════════ */
+
+/* Fondu léger à chaque changement de page (app/(site)/template.tsx) */
+@keyframes ss-fondu { from { opacity: 0; } }
+.ss-fondu-page { animation: ss-fondu .45s ease both; }
+
+/* Animation d'arrivée : l'aiguille fait un tour et se pose, puis le voile s'efface.
+   État final dans le style de l'élément (voile invisible) : sans animation, rien ne masque la page. */
+@keyframes ss-voile { 0%, 72% { opacity: 1; visibility: visible; } }
+@keyframes ss-logo-entree { from { opacity: 0; transform: scale(.96); } }
+@keyframes ss-aiguille-tour { from { transform: rotate(-330deg); } }
+.ss-intro {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--color-noir);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  animation: ss-voile 2.5s ease both;
+}
+.ss-intro-logo { animation: ss-logo-entree .9s ease both; }
+.ss-intro-aiguille {
+  transform-origin: 17.87% 50.04%; /* pivot de l'aiguille dans le logo complet */
+  animation: ss-aiguille-tour 1.5s cubic-bezier(.2,.75,.25,1) .25s both;
+}
+/* Déjà vue dans cette session (script en tête de page) : pas de voile */
+[data-intro="vue"] .ss-intro { display: none; }
+
+/* Titre de l'accueil : chaque ligne monte depuis sous sa ligne de base */
+@keyframes ss-revele { from { transform: translateY(105%); } }
+.ss-revele { display: block; animation: ss-revele 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: 1.9s; }
+.ss-revele-2 { animation-delay: 2.06s; }
+[data-intro="vue"] .ss-revele { animation-delay: .1s; }
+[data-intro="vue"] .ss-revele-2 { animation-delay: .26s; }
+
+/* Grille fine des fonds sombres (le « petit motif » gardé de l'ancien accueil) */
+.ss-grille {
+  background-image:
+    linear-gradient(var(--color-ivoire-clair) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-ivoire-clair) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Aiguille du grand S en fond : un tour par minute, comme une trotteuse */
+@keyframes ss-trotteuse { to { transform: rotate(360deg); } }
+.ss-trotteuse { transform-origin: 36.04% 72.22%; animation: ss-trotteuse 60s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-fondu-page, .ss-intro, .ss-intro-logo, .ss-intro-aiguille, .ss-revele, .ss-trotteuse { animation: none; }
 }
