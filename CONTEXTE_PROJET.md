@@ -3,9 +3,29 @@
 
 ---
 
-## RETOURS DE LA BOUTIQUE DU 2026-12-19 — refonte en Ssaea Paris (rien de codé)
+## RETOURS DE LA BOUTIQUE DU 2026-12-19 — refonte en Ssaea Paris (maquette faite, rien de codé)
 
-La boutique a envoyé un PDF de 12 pages (« modif site ssaea »). Consigne d'Angelos : **repartir de zéro**, ne pas s'attacher au design actuel. Avant de coder : réponses au questionnaire « Arbitrages refonte Ssaea » (artefact claude.ai), puis **maquette à valider**.
+La boutique a envoyé un PDF de 12 pages (« modif site ssaea »). Consigne d'Angelos : **repartir de zéro**, ne pas s'attacher au design actuel. Questionnaire « Arbitrages refonte Ssaea » répondu le 2026-12-19 ; **maquette à valider avant d'écrire le code** : canevas claude.ai « Maquette Ssaea Paris » (https://claude.ai/artifact/P8FxoGfwZuDVCd18XLfm1H, privé).
+
+### Décisions du questionnaire (2026-12-19)
+| Sujet | Décision |
+|-------|----------|
+| Périmètre | Nouveau design et nouvelles pages ; **on garde la base Supabase et l'admin** |
+| Informatique | Sort du site ; ira sur un **petit site à part sous le nom Pick Sell** (à faire plus tard) |
+| Livraison du chantier | **Tout d'un coup** (le site actuel reste en ligne tel quel jusqu'à la bascule) |
+| Adresse | Acheter un nom de domaine (ex. ssaea-paris.fr, selon disponibilité) |
+| Logo | Redessiné en SVG d'après `public/logo.jpg` → `public/brand/ssaea-logo.svg` (aiguille séparée, `id="aiguille"`, pivot au point 259.6 518.7 du viewBox) |
+| Animation | Logo à l'arrivée sur le site (l'aiguille fait un tour et se pose, ~2 s), puis fondu léger entre les pages |
+| Statut légal | Kbis reçu (gardé hors dépôt) : **entrepreneur individuel immatriculé au RCS** en novembre 2026, nom commercial « Ssæa Paris ». Le régime micro n'apparaît pas sur un Kbis : à confirmer par la boutique. Activité artisanale (réparation) en attente de validation par la Chambre des métiers |
+| Panier validé | Paiement par carte **Stripe** (l'entreprise est immatriculée : plus besoin de l'étape « demande de commande ») ; compte Stripe à ouvrir par la boutique |
+| Compte client | Facultatif, connexion par **lien reçu par email**, sans mot de passe |
+| Livraison | **Colissimo suivi à prix fixe** + remise en main propre (Île-de-France, sur rendez-vous) |
+| 9 Seiko MOD | Vont dans « Notre collection Ssaea » (renommer les modèles sans « Seiko » ni noms Rolex/Tissot) |
+| Présentation interactive | Récit au défilement avec photos détourées, façon Audi (pas de 3D) |
+| Univers Création | On garde le **configurateur 3D**, avec le vrai catalogue de pièces et de prix (toujours pas reçu) |
+| Services | Liste type de 8 interventions « sur devis », la boutique corrige |
+
+À fournir par la boutique : prix fixe Colissimo, caractéristiques de chaque montre (diamètre, verre, étanchéité), noms des modèles Ssaea, liste des services corrigée, photos d'atelier, catalogue réel du configurateur, 4 à 6 photos détourées par modèle Ssaea, confirmation du régime (micro ou non, pour la mention TVA), SIRET complet, choix d'afficher ou non l'adresse personnelle dans les mentions légales (sinon domiciliation). Le Kbis indique encore `pick-sell.vercel.app` comme site : à mettre à jour après le changement de domaine.
 
 Demandes (page du PDF → demande → site de référence) :
 | p. | Demande | Référence |
@@ -30,7 +50,9 @@ Ce que font vraiment les sites de référence (vus le 2026-12-19, captures local
 - **Horlogerie du Passage** : 8 cartes blanches arrondies sur fond crème, titre + ligne + prix « dès », « Voir la page → ».
 - **Montre Service** : bloc gris arrondi, titre + « Nous contacter » à gauche, grande photo d'atelier à droite.
 
-À trancher (questionnaire) : sens de « partir de zéro » (base + admin gardés ?), sort de l'informatique, ordre de livraison, nom de domaine, logo vectoriel, moment de l'animation, statut légal / SIRET, paiement (Stripe ou demande de commande), compte client, livraison, place des 9 Seiko MOD, type de présentation interactive, personnalisateur (3D actuel ou 2D), liste des services.
+Maquette (8 écrans) : accueil (animation du logo, grille + S à aiguille en fond, titre avec 3 animations et 3 coloris en réglages, pilule Création / Collection / Services avec 3 fonds : sable, ivoire, bleu-gris), collection en 3 onglets avec les vrais produits, fiche produit (accordéons, barre panier façon Omega), panier (livraison, compte facultatif, paiement Stripe, CGV), Création (façon Yan's Mode), Services (8 cartes + formulaire de devis), planche du logo, storyboard de la présentation façon Audi. Typo : Bodoni Moda (titres) + Inter (texte) ; noir #0E0E0F, ivoire #F5F1EA, laiton #C2A56E.
+
+Repéré en préparant la maquette : plusieurs fiches « Montres diverses » ont une description qui commence par « -60% nouveaux utilisateurs shein » (texte copié, visible sur le site actuel).
 
 ---
 
@@ -361,6 +383,7 @@ NEXT_PUBLIC_CONTACT_EMAIL=contact@picksel.com                      ← À mettre
 
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
 | 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
+| 2026-12-19 | **Arbitrages tranchés + maquette** : 14 décisions enregistrées (base et admin gardés, Stripe, lien email, Colissimo, configurateur 3D…), logo vectorisé en SVG avec l'aiguille séparée, maquette de 8 écrans à valider (canevas claude.ai). Toujours aucun code du site modifié | `CONTEXTE_PROJET.md`, `public/brand/ssaea-logo.svg` |
 | 2026-11-07 | **Audit + corrections** (voir « AUDIT DU 2026-11-07 ») : Next 16.4.5, vidéo de la montre phare sur Horlogerie, accueil aux chiffres réels sans l'informatique, fiches produit (mode sombre, mise en forme, SEO, fusion), sitemap / robots, pages admin Messages et Mon compte + pastilles, stats sans robots, emojis → SVG, nettoyage base | `src/app/**`, `src/components/**`, `src/lib/{site,texte,products,product-metadata,robots-ua,admin-notifications}.ts`, `public/videos/*`, `supabase/migrations/20261107120000_nettoyage_restes.sql` |
 
 ---
