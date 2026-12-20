@@ -8,9 +8,7 @@ import { AdminIcon, type AdminIconName } from '@/components/admin/AdminIcon'
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
     products: 0,
-    services: 0,
-    contentBlocks: 0,
-    heroSlides: 0,
+    commandes: 0,
     quoteRequests: 0,
     messages: 0,
   })
@@ -19,22 +17,16 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [products, services, content, slides] = await Promise.all([
-          supabase.from('products').select('count', { count: 'exact', head: true }),
-          supabase.from('services').select('count', { count: 'exact', head: true }),
-          supabase.from('content_blocks').select('count', { count: 'exact', head: true }),
-          supabase.from('hero_slides').select('count', { count: 'exact', head: true }),
+        // Articles en vente sur le site, et en parallèle devis, messages et commandes non traités (route admin, clé service)
+        const [products, notifRes] = await Promise.all([
+          supabase.from('products').select('count', { count: 'exact', head: true }).eq('universe', 'horlogerie').gt('stock', 0),
+          fetch('/api/admin/notifications', { cache: 'no-store' }),
         ])
-
-        // Devis et messages non traités (route admin, clé service)
-        const notifRes = await fetch('/api/admin/notifications', { cache: 'no-store' })
-        const notif = notifRes.ok ? await notifRes.json() : { devis: 0, messages: 0 }
+        const notif = notifRes.ok ? await notifRes.json() : { devis: 0, messages: 0, commandes: 0 }
 
         setStats({
           products: products.count || 0,
-          services: services.count || 0,
-          contentBlocks: content.count || 0,
-          heroSlides: slides.count || 0,
+          commandes: notif.commandes || 0,
           quoteRequests: notif.devis || 0,
           messages: notif.messages || 0,
         })
@@ -48,12 +40,10 @@ export default function AdminDashboard() {
   }, [])
 
   const statCards: { icon: AdminIconName; label: string; value: number; sub: string; href: string }[] = [
+    { icon: 'euro', label: 'Commandes', value: stats.commandes, sub: 'à traiter', href: '/admin/commandes' },
     { icon: 'receipt', label: 'Nouveaux devis', value: stats.quoteRequests, sub: 'en attente', href: '/admin/quotes' },
     { icon: 'mail', label: 'Nouveaux messages', value: stats.messages, sub: 'non lus', href: '/admin/messages' },
-    { icon: 'box', label: 'Produits', value: stats.products, sub: 'articles en ligne', href: '/admin/products' },
-    { icon: 'wrench', label: 'Services', value: stats.services, sub: 'services disponibles', href: '/admin/services' },
-    { icon: 'text', label: 'Contenus', value: stats.contentBlocks, sub: 'blocs texte', href: '/admin/content' },
-    { icon: 'image', label: 'Bannières', value: stats.heroSlides, sub: "slides d'accueil", href: '/admin/hero-slides' },
+    { icon: 'box', label: 'Produits', value: stats.products, sub: 'en vente sur le site', href: '/admin/products' },
   ]
 
   return (
@@ -86,9 +76,7 @@ export default function AdminDashboard() {
         <h2>Actions rapides</h2>
         <div className="action-buttons">
           <Link href="/admin/products" className="btn btn-primary">+ Ajouter un produit</Link>
-          <Link href="/admin/services" className="btn btn-secondary">+ Ajouter un service</Link>
-          <Link href="/admin/content" className="btn btn-secondary">+ Ajouter du contenu</Link>
-          <Link href="/admin/hero-slides" className="btn btn-secondary">+ Ajouter une bannière</Link>
+          <Link href="/admin/commandes" className="btn btn-secondary">Voir les commandes</Link>
         </div>
       </div>
     </div>

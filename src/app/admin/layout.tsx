@@ -10,6 +10,9 @@ import '../../styles/admin.css'
 
 type Pastilles = { devis: number; messages: number; commandes: number }
 
+// Retirées du menu le 2026-12-20 (n'agissent plus sur le site depuis la refonte, données gardées en base) :
+// /admin/colors (Coloris), /admin/services (Services), /admin/content (Blocs de contenu), /admin/hero-slides (Bannières).
+// Les pages existent toujours à leur adresse ; remettre la ligne ici pour les réafficher.
 const navItems: { section: string; links: { href: string; label: string; icon: AdminIconName; external?: boolean; pastille?: keyof Pastilles }[] }[] = [
   {
     section: 'Gestion',
@@ -18,17 +21,8 @@ const navItems: { section: string; links: { href: string; label: string; icon: A
       { href: '/admin/stats', label: 'Statistiques & ventes', icon: 'chart' },
       { href: '/admin/commandes', label: 'Commandes', icon: 'euro', pastille: 'commandes' },
       { href: '/admin/products', label: 'Produits', icon: 'box' },
-      { href: '/admin/colors', label: 'Coloris', icon: 'palette' },
-      { href: '/admin/services', label: 'Services', icon: 'wrench' },
       { href: '/admin/quotes', label: 'Devis', icon: 'receipt', pastille: 'devis' },
       { href: '/admin/messages', label: 'Messages', icon: 'mail', pastille: 'messages' },
-    ],
-  },
-  {
-    section: 'Contenu',
-    links: [
-      { href: '/admin/content', label: 'Blocs de contenu', icon: 'text' },
-      { href: '/admin/hero-slides', label: 'Bannières accueil', icon: 'image' },
       { href: '/admin/contacts', label: 'Contacts', icon: 'phone' },
     ],
   },

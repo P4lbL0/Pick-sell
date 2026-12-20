@@ -145,7 +145,7 @@ export default function QuotesPage() {
       <div className="page-header">
         <div>
           <h1>Devis</h1>
-          <p>Gérez les demandes clients, les grilles tarifaires et la configuration des formulaires</p>
+          <p>Gérez les demandes clients et les grilles tarifaires</p>
         </div>
         {activeTab === 'pricing' && (
           <button className="btn btn-primary" onClick={() => setShowForm(!showForm)}>
@@ -176,9 +176,8 @@ export default function QuotesPage() {
         <button style={tabStyle('pricing')} onClick={() => setActiveTab('pricing')}>
           Grilles tarifaires
         </button>
-        <button style={tabStyle('config')} onClick={() => setActiveTab('config')}>
-          Formulaires
-        </button>
+        {/* Onglet « Formulaires » retiré le 2026-12-20 : il réglait les formulaires de l'ancien site.
+            Le code ci-dessous reste ; remettre un bouton setActiveTab('config') pour le réafficher. */}
       </div>
 
       {/* ── Demandes reçues ── */}
