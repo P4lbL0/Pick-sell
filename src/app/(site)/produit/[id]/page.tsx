@@ -155,6 +155,9 @@ export default async function FicheProduit({ params }: Props) {
               <Volet titre="Livraison et retours">
                 <p>Colissimo suivi à prix fixe, ou remise en main propre en Île-de-France sur rendez-vous.</p>
                 <p className="mt-2">Vous avez 14 jours après réception pour nous retourner l’article.</p>
+                <Link href="/livraison-et-retours" className="mt-3 inline-block text-encre underline underline-offset-2">
+                  Tout savoir sur la livraison et les retours
+                </Link>
               </Volet>
             </div>
           </div>
