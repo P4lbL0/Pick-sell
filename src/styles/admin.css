@@ -1419,6 +1419,53 @@
   margin-bottom: 20px;
 }
 
+/* ===== CARACTÉRISTIQUES D'UN PRODUIT ===== */
+.caracteristiques {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px 16px;
+}
+.caracteristiques legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: #2d3748;
+}
+.caracteristiques .form-hint {
+  margin: 0 0 12px 0;
+}
+.caracteristique-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.caracteristique-actions {
+  display: flex;
+  gap: 4px;
+}
+.caracteristique-actions .btn,
+.caracteristique-ajout .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.caracteristique-actions .nav-icon,
+.caracteristique-ajout .nav-icon {
+  margin-right: 0;
+}
+.caracteristique-ajout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .caracteristique-ligne {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ===== COMMANDES DE LA BOUTIQUE ===== */
 .order-status {
   align-self: flex-start;

@@ -45,7 +45,7 @@ function SidebarContent({ pathname, pastilles, onClose }: { pathname: string; pa
   return (
     <>
       <div className="admin-logo">
-        <h1>PICK SELL</h1>
+        <h1>SSÆA PARIS</h1>
         <p className="admin-subtitle">Administration</p>
       </div>
 
@@ -141,7 +141,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             >
               <span /><span /><span />
             </button>
-            <h2>Pick Sell Admin</h2>
+            <h2>Ssæa Paris, admin</h2>
           </div>
           <div className="header-actions">
             <span className="user-badge">Admin</span>

@@ -17,6 +17,13 @@ export interface Product {
   sold_at?: string | null
   sold_price?: number | null
   sold_channel?: 'vinted' | 'direct' | 'autre' | null
+  /** Volet « Caractéristiques » de la fiche (diamètre, verre…), dans l'ordre de saisie */
+  caracteristiques?: Caracteristique[]
+}
+
+export interface Caracteristique {
+  libelle: string
+  valeur: string
 }
 
 export interface ProductColor {

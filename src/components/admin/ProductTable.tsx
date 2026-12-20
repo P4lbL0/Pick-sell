@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { Product } from '@/lib/types'
 import { AdminIcon } from '@/components/admin/AdminIcon'
+import { LIBELLES_CATEGORIE } from '@/lib/boutique'
 
 interface ProductTableProps {
   products: Product[]
@@ -89,7 +90,7 @@ export default function ProductTable({ products, onEdit, onDelete, onChanged }: 
                       {product.universe}
                     </span>
                   </td>
-                  <td>{product.category}</td>
+                  <td>{LIBELLES_CATEGORIE[product.category] ?? product.category}</td>
                   <td className="price">{product.price.toFixed(2)}€</td>
                   <td className={product.stock > 0 ? 'in-stock' : 'out-of-stock'}>
                     {product.stock}

@@ -2,7 +2,12 @@
 
 import React, { useState } from 'react'
 import { adminApi } from '@/lib/admin-api'
-import { Product } from '@/lib/types'
+import { AdminIcon } from '@/components/admin/AdminIcon'
+import { LIBELLES_CATEGORIE } from '@/lib/boutique'
+import type { Caracteristique, Product } from '@/lib/types'
+
+// Lignes proposées quand une fiche n'a encore aucune caractéristique
+const LIGNES_HABITUELLES = ['Diamètre', 'Épaisseur', 'Verre', 'Étanchéité', 'Mouvement', 'Bracelet']
 
 interface ProductFormProps {
   product?: Product | null
@@ -25,6 +30,20 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
   const [error, setError] = useState('')
   const [uploading, setUploading] = useState(false)
   const [preview, setPreview] = useState<string>(product?.image_url || '')
+  const [caracteristiques, setCaracteristiques] = useState<Caracteristique[]>(
+    Array.isArray(product?.caracteristiques) ? product.caracteristiques : [],
+  )
+
+  const changerLigne = (i: number, champ: keyof Caracteristique, valeur: string) =>
+    setCaracteristiques(lignes => lignes.map((l, j) => (j === i ? { ...l, [champ]: valeur } : l)))
+  const deplacerLigne = (i: number, sens: -1 | 1) =>
+    setCaracteristiques(lignes => {
+      const j = i + sens
+      if (j < 0 || j >= lignes.length) return lignes
+      const copie = [...lignes]
+      ;[copie[i], copie[j]] = [copie[j], copie[i]]
+      return copie
+    })
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -78,6 +97,10 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
     try {
       const payload = {
         ...formData,
+        // Lignes incomplètes ignorées
+        caracteristiques: caracteristiques
+          .map(l => ({ libelle: l.libelle.trim(), valeur: l.valeur.trim() }))
+          .filter(l => l.libelle && l.valeur),
       }
 
       if (product?.id) {
@@ -110,7 +133,7 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
             value={formData.title}
             onChange={handleChange}
             required
-            placeholder="Ex: Seiko SKX007"
+            placeholder="Ex. Montre automatique cadran violet"
           />
         </div>
 
@@ -165,11 +188,9 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
               onChange={handleChange}
               required
             >
-              <option value="seiko-mod">Seiko MOD</option>
-              <option value="diverse">Montres diverses</option>
-              <option value="accessories">Accessoires Horlogerie</option>
-              <option value="computer">Ordinateurs</option>
-              <option value="computer-accessories">Accessoires Informatique</option>
+              {(Object.keys(LIBELLES_CATEGORIE) as Product['category'][]).map(c => (
+                <option key={c} value={c}>{LIBELLES_CATEGORIE[c]}</option>
+              ))}
             </select>
           </div>
         </div>
@@ -199,6 +220,59 @@ export default function ProductForm({ product, onClose }: ProductFormProps) {
             placeholder="Description complète du produit"
           />
         </div>
+
+        <fieldset className="form-group caracteristiques">
+          <legend>Caractéristiques</legend>
+          <p className="form-hint">
+            Affichées dans le volet « Caractéristiques » de la fiche, dans cet ordre. Une ligne sans valeur n&apos;est pas
+            enregistrée.
+          </p>
+          {caracteristiques.map((l, i) => (
+            <div key={i} className="caracteristique-ligne">
+              <input
+                type="text"
+                aria-label={`Libellé de la ligne ${i + 1}`}
+                value={l.libelle}
+                onChange={e => changerLigne(i, 'libelle', e.target.value)}
+                placeholder="Libellé (ex. Diamètre)"
+                maxLength={60}
+              />
+              <input
+                type="text"
+                aria-label={`Valeur de la ligne ${i + 1}`}
+                value={l.valeur}
+                onChange={e => changerLigne(i, 'valeur', e.target.value)}
+                placeholder="Valeur (ex. 40 mm)"
+                maxLength={160}
+              />
+              <div className="caracteristique-actions">
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => deplacerLigne(i, -1)} disabled={i === 0} aria-label={`Monter la ligne ${i + 1}`}>
+                  <AdminIcon name="chevronUp" />
+                </button>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => deplacerLigne(i, 1)} disabled={i === caracteristiques.length - 1} aria-label={`Descendre la ligne ${i + 1}`}>
+                  <AdminIcon name="chevronDown" />
+                </button>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setCaracteristiques(ls => ls.filter((_, j) => j !== i))} aria-label={`Retirer la ligne ${i + 1}`}>
+                  <AdminIcon name="trash" />
+                </button>
+              </div>
+            </div>
+          ))}
+          <div className="caracteristique-ajout">
+            <button type="button" className="btn btn-secondary btn-sm" onClick={() => setCaracteristiques(ls => [...ls, { libelle: '', valeur: '' }])}>
+              <AdminIcon name="plus" /> Ajouter une ligne
+            </button>
+            {caracteristiques.length === 0 && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setCaracteristiques(LIGNES_HABITUELLES.map(libelle => ({ libelle, valeur: '' })))}
+              >
+                Proposer les lignes habituelles
+              </button>
+            )}
+          </div>
+        </fieldset>
 
         <div className="form-group">
           <label htmlFor="vinted_url">Lien Vinted</label>

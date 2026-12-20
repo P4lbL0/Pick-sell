@@ -40,7 +40,7 @@ function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="admin-form">
       <div className="admin-login-brand">
-        <h1>PICK SELL</h1>
+        <h1>SSÆA PARIS</h1>
         <p>Administration</p>
       </div>
 

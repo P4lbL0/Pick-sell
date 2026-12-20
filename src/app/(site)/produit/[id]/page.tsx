@@ -55,6 +55,10 @@ export default async function FicheProduit({ params }: Props) {
   const prix = formatPrixCourt(produit.price)
   const enStock = produit.stock > 0
   const description = produit.long_description?.trim() || produit.short_description?.trim()
+  // Lignes saisies dans l'admin ; le volet n'apparaît que s'il y en a
+  const caracteristiques = (Array.isArray(produit.caracteristiques) ? produit.caracteristiques : []).filter(
+    c => c?.libelle?.trim() && c?.valeur?.trim(),
+  )
 
   // Données structurées pour Google (prix, disponibilité, photo)
   const jsonLd = {
@@ -134,6 +138,18 @@ export default async function FicheProduit({ params }: Props) {
               {description && (
                 <Volet titre="Description" ouvert>
                   <TexteRiche texte={description} />
+                </Volet>
+              )}
+              {caracteristiques.length > 0 && (
+                <Volet titre="Caractéristiques">
+                  <dl className="divide-y divide-encre/10">
+                    {caracteristiques.map((c, i) => (
+                      <div key={i} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 py-2.5">
+                        <dt className="text-pierre">{c.libelle}</dt>
+                        <dd className="text-encre">{c.valeur}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </Volet>
               )}
               <Volet titre="Livraison et retours">

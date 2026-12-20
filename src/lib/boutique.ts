@@ -39,6 +39,15 @@ export function categorieDuProduit(categorie: Product['category']): CategorieBou
   return CATEGORIES_BOUTIQUE.find(c => c.categorie === categorie)
 }
 
+/** Libellé de chaque catégorie en base, pour l'admin (les catégories informatique viennent de l'ancien site). */
+export const LIBELLES_CATEGORIE: Record<Product['category'], string> = {
+  'seiko-mod': 'Notre collection Ssæa',
+  diverse: 'Montres diverses',
+  accessories: 'Pièces et accessoires',
+  computer: 'Ordinateurs (ancien site)',
+  'computer-accessories': 'Accessoires informatique (ancien site)',
+}
+
 /** Libellé de disponibilité affiché sur les cartes et les fiches. */
 export function etatStock(stock: number): string {
   if (stock <= 0) return 'Vendu'
