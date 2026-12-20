@@ -145,7 +145,7 @@ export function DevisAtelier({ besoinInitial }: { besoinInitial: string | null }
                 </label>
                 <label className="grid gap-2 text-sm font-medium">
                   Marque et modèle
-                  <input name="montre" type="text" maxLength={200} placeholder="Ex. Seiko 5, Omega Seamaster" className={champ} />
+                  <input name="montre" type="text" maxLength={200} placeholder="Marque et modèle, si vous les connaissez" className={champ} />
                 </label>
                 <label className="grid gap-2 text-sm font-medium sm:col-span-2">
                   Le problème

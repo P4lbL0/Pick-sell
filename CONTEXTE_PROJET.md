@@ -63,7 +63,7 @@ Tout se code sur la branche `refonte-ssaea` : `main` (le site en ligne) ne bouge
 | 2 | Collection `/collection/[categorie]` (`/collection` → `/collection/ssaea`), fiche `/produit/[id]` (volets Description / Livraison, barre panier fixe façon Omega), page `/panier` (prix et stock relus via `GET /api/panier?ids=`, quantités bornées au stock, articles vendus signalés, choix de la livraison, récapitulatif) | Fait le 2026-12-19 |
 | 3 | Commandes : tables `orders` / `order_items` (migration `20261219120000_commandes.sql`), `POST /api/commandes` (prix relus en base), Stripe Checkout + webhook `/api/stripe/webhook` (sans clé Stripe : la commande est enregistrée comme « demande » et la boutique recontacte le client), page `/commande/merci` (vide le panier), espace client `/compte` par lien email (codé, fermé jusqu'au lancement), page **Commandes** de l'admin avec pastille | Fait le 2026-12-19 |
 | 4 | `/creation` (texte à gauche, montre entourée des vraies pièces en stock à droite, 4 étapes), configurateur 3D déplacé sur `/creation/configurateur` et restylé (couleurs de la marque, « Seiko » retiré, hors moteurs de recherche tant que le catalogue est une démo), `/services` (bannière + 8 cartes qui présélectionnent le formulaire de devis, `?besoin=` lu depuis l'accueil), `/contact` refait (contacts de la table `contacts`, formulaire vers Messages) | Fait le 2026-12-19 |
-| 5 | Pages légales, SEO (sitemap, redirections 301 depuis `/horlogerie/**` et `/informatique/**`), suppression des anciennes pages, admin (libellés, caractéristiques), présentation façon Audi | En cours (2026-12-20) : caractéristiques, libellés admin et pages légales faits |
+| 5 | Pages légales, SEO (sitemap, redirections 301 depuis `/horlogerie/**` et `/informatique/**`), suppression des anciennes pages, admin (libellés, caractéristiques), présentation façon Audi | En cours (2026-12-20) : caractéristiques, libellés admin, pages légales, redirections, sitemap et nettoyage faits ; reste la présentation façon Audi |
 
 Reporté volontairement :
 - encart « Présentation » de la collection Ssæa (maquette) → étape 5, avec la page façon Audi ;
@@ -72,13 +72,20 @@ Reporté volontairement :
 - parcours complet avec une vraie commande en base : le 2026-12-20, avec accord, une demande de test a été créée en production (`SS-1001`, statut `demande`, stock inchangé, page merci OK, lecture anonyme refusée) puis supprimée, compteur remis à 1001. « Marquer payée » (décompte du stock) n'a pas été joué. Testé aussi sans écriture : refus serveur (CGV, email, panier vide, nom manquant, article indisponible), webhook fermé sans clés (503), `/auth/confirm` sans jeton → `/compte?lien=invalide`, message d'erreur et redirection du panier (réponse simulée dans le navigateur).
 
 Étape 4, à savoir :
-- le formulaire de devis de `/services` a des champs fixes (service, marque et modèle, problème, nom, email, téléphone), comme sur la maquette : il n'utilise plus la configuration modifiable de l'admin (Devis > formulaires), qui ne sert plus qu'aux anciennes pages jusqu'à leur suppression (étape 5). Les demandes arrivent toujours dans l'admin > Devis (type « Réparation », champs Service / Montre / Problème) ;
+- le formulaire de devis de `/services` a des champs fixes (service, marque et modèle, problème, nom, email, téléphone), comme sur la maquette : il n'utilise plus la configuration modifiable de l'admin (Devis > formulaires), qui ne sert plus à rien côté site depuis la suppression des anciennes pages. Les demandes arrivent toujours dans l'admin > Devis (type « Réparation », champs Service / Montre / Problème) ;
 - pas d'envoi de photos dans ce formulaire (il faudrait ouvrir un envoi de fichiers public, avec protection contre les abus) : le texte invite à les envoyer en réponse à l'email de la boutique ;
-- l'ancienne page `/contact` (`src/app/contact/`) est remplacée par celle du nouveau site (même adresse) ; l'ancien configurateur `/horlogerie/configurateur` reste en ligne jusqu'aux redirections de l'étape 5 ; le lien « Voir la montre en 3D » de l'admin Devis pointe déjà vers `/creation/configurateur`.
+- l'ancienne page `/contact` (`src/app/contact/`) est remplacée par celle du nouveau site (même adresse) ; l'ancien configurateur `/horlogerie/configurateur` redirige vers `/creation/configurateur` (avec le paramètre `?c=`) depuis l'étape 5 ; le lien « Voir la montre en 3D » de l'admin Devis pointe déjà vers `/creation/configurateur`.
 
 Étape 5, à savoir :
 - **Caractéristiques** : colonne `products.caracteristiques` (liste JSON de `{ libelle, valeur }`, migration `20261220120000_caracteristiques.sql`). Saisie dans l'admin > Produits (bloc « Caractéristiques » : ajouter, monter, descendre, retirer une ligne ; « Proposer les lignes habituelles » pré-remplit Diamètre, Épaisseur, Verre, Étanchéité, Mouvement, Bracelet). Une ligne sans libellé ou sans valeur n'est pas enregistrée. Le volet n'apparaît sur la fiche que s'il y a au moins une ligne : aujourd'hui toutes les fiches sont vides, c'est à la boutique de les remplir ;
 - **Admin** : catégories affichées sous leur nom de boutique (`LIBELLES_CATEGORIE` dans `src/lib/boutique.ts` : « Notre collection Ssæa », « Montres diverses », « Pièces et accessoires », les catégories informatique marquées « ancien site ») ; en-tête et page de connexion au nom de Ssæa Paris.
+
+Étape 5, redirections et nettoyage :
+- **Redirections** (`next.config.ts`, permanentes 308) : `/horlogerie` → `/collection/ssaea`, `/horlogerie/products/:id` → `/produit/:id`, `/horlogerie/configurateur` → `/creation/configurateur`, `/horlogerie/services/custom` → `/creation`, `/horlogerie/services/**` → `/services`, autre `/horlogerie/**` → `/collection/ssaea`. **`/informatique/**` → `/` en temporaire (307)** : à faire pointer vers le futur petit site Pick Sell quand il existera (décision du 2026-12-20). Les paramètres d'adresse suivent.
+- **Sitemap** : les 11 pages du nouveau site + les fiches des trois catégories (53 au 2026-12-20) ; le configurateur n'y est pas tant que son catalogue est une démo.
+- **Supprimé** (l'historique Git le garde) : pages `src/app/horlogerie/**` et `src/app/informatique/**`, 15 composants qui ne servaient qu'à elles (`Header`, `Footer`, `Navigation`, `ProductCard`, `ProductDetail`, `HeroSlider`, `HeroVideo`, `QuoteRequestForm`…), `product-helpers.ts`, exports morts (`INFORMATIQUE_VISIBLE`, `CATEGORIES`, `EXTERNAL_LINKS`…), styles d'animation de l'ancien site dans `globals.css` (348 → 128 lignes), fichiers par défaut de `public/`. Gardés : `public/logo.jpg` (logo d'origine, source du SVG) et la vidéo de la montre phare (`public/videos/`), qui pourra resservir.
+- **Admin** : les sections Coloris, Services, Contenus, Bannières et Devis > formulaires n'ont plus d'effet sur le site (leurs tables restent en base).
+- README et `.env.example` réécrits pour le nouveau site.
 
 ### Pages légales : ce que la boutique doit fournir avant la mise en ligne
 Pages `/mentions-legales`, `/conditions-de-vente`, `/confidentialite`, `/livraison-et-retours` (rédigées le 2026-12-20 sur un modèle d'entreprise individuelle qui vend à des particuliers ; **à faire relire par la boutique**). Les informations manquantes s'affichent surlignées « à compléter : … ». Tout se remplit dans **un seul fichier**, `src/lib/infos-legales.ts` (sauf le tarif Colissimo, dans `src/lib/boutique.ts`, et l'email, repris de l'admin > Contacts). Rien n'a été recopié du Kbis (dépôt public).
@@ -123,7 +130,7 @@ Choix validés via le questionnaire d'audit (artefact « Arbitrages Pick Sell »
 |-------|----------|
 | Vidéo | Pub de la montre phare (`render/montre/sortie/phare_v2_pub.mp4`) en **fond plein écran recadré, en boucle**, sur la **page Horlogerie seulement** |
 | Chiffres de l'accueil | **Chiffres réels** calculés depuis la base (montres en vitrine, Seiko MOD en stock, montres vendues, prix d'entrée Seiko MOD). Plus de « 50+ / 100+ / 100 % / 24 h » ni de badge « Ouvert » |
-| Informatique | **Masquée** : pages en ligne mais plus liées (accueil, contact, sitemap). Interrupteur `INFORMATIQUE_VISIBLE` dans `src/lib/site.ts` |
+| Informatique | **Masquée** : pages en ligne mais plus liées (accueil, contact, sitemap). Interrupteur `INFORMATIQUE_VISIBLE` dans `src/lib/site.ts`. *Dépassé le 2026-12-20 : pages et interrupteur supprimés, `/informatique/**` redirige vers l'accueil.* |
 | Produits vendus / stock 0 | Laissés comme avant (mélangés, « Rupture ») |
 | Grille mobile | 1 colonne (inchangé) |
 | Descriptions | Hashtags et emojis **masqués à l'affichage** (`src/lib/texte.ts`), rien ne change en base |
@@ -246,27 +253,14 @@ pick-sell/
 │   │   ├── creation/             → Univers Création + configurateur/ (3D)
 │   │   ├── services/, contact/   → Atelier (8 cartes + devis), contact
 │   │   ├── commande/merci/       → Confirmation (demande ou paiement), vide le panier
-│   │   └── compte/               → Espace client (lien email), fermé tant que NEXT_PUBLIC_COMPTES_CLIENTS ≠ 1
+│   │   ├── compte/               → Espace client (lien email), fermé tant que NEXT_PUBLIC_COMPTES_CLIENTS ≠ 1
 │   ├── auth/confirm/             → Retour du lien de connexion envoyé par email
-│   ├── horlogerie/               → Univers montres
-│   │   ├── page.tsx              → Catalogue Seiko MOD + Divers + Services
-│   │   ├── products/[id]/        → Fiche produit montre
-│   │   └── services/
-│   │       ├── repair/           → Formulaire devis réparation
-│   │       └── custom/           → Formulaire devis sur-mesure
-│   ├── informatique/             → Univers ordi
-│   │   ├── page.tsx              → Catalogue PC + Accessoires + Services
-│   │   ├── products/[id]/        → Fiche produit PC
-│   │   └── services/
-│   │       ├── repair/           → Formulaire devis réparation PC
-│   │       └── buyback/          → Formulaire devis reprise
+│   │   └── livraison-et-retours/, conditions-de-vente/, mentions-legales/, confidentialite/  → Pages légales (infos dans src/lib/infos-legales.ts)
+│   │                             (anciennes pages /horlogerie/** et /informatique/** supprimées le 2026-12-20 : redirections dans next.config.ts)
 │   ├── admin/                    → Panel d'administration
 │   │   ├── products/             → CRUD produits
-│   │   ├── colors/               → Coloris produits
-│   │   ├── services/             → CRUD services
-│   │   ├── quotes/               → Config formulaires devis
-│   │   ├── content/              → Blocs de contenu éditables
-│   │   ├── hero-slides/          → Bannières slider
+│   │   ├── colors/, services/, content/, hero-slides/  → Coloris, services, blocs de contenu, bannières : n'alimentent plus le site depuis la refonte
+│   │   ├── quotes/               → Demandes de devis (et config des anciens formulaires, plus utilisée)
 │   │   ├── contacts/             → Infos de contact
 │   │   └── commandes/            → Commandes de la boutique (statuts, note interne, « Marquer payée »)
 │   └── api/
@@ -457,6 +451,7 @@ NEXT_PUBLIC_COMPTES_CLIENTS=1           ← au lancement, une fois l'envoi d'ema
 | 2026-09-19 | **Montre à l'heure** : les aiguilles du configurateur donnent l'heure réelle, trotteuse à 8 battements/seconde, rendu suspendu onglet caché / montre hors écran | `src/components/configurateur/Visionneuse.tsx` |
 | 2026-12-19 | **Retours de la boutique** (PDF de refonte en Ssaea Paris) analysés, sites de référence passés en revue, questionnaire d'arbitrage envoyé. Aucun code modifié. Captures de référence exclues du dépôt (`.gitignore`) | `CONTEXTE_PROJET.md`, `.gitignore` |
 | 2026-12-19 | **Arbitrages tranchés + maquette** : 14 décisions enregistrées (base et admin gardés, Stripe, lien email, Colissimo, configurateur 3D…), logo vectorisé en SVG avec l'aiguille séparée, maquette de 8 écrans à valider (canevas claude.ai). Toujours aucun code du site modifié | `CONTEXTE_PROJET.md`, `public/brand/ssaea-logo.svg` |
+| 2026-12-20 | **Refonte Ssaea, étape 5 (3/3)** : redirections des anciennes adresses (308, informatique en 307 vers l'accueil), sitemap du nouveau site, suppression des anciennes pages Horlogerie / Informatique et de leurs composants, styles et fichiers, README et `.env.example` réécrits, exemple de marque retiré du formulaire de devis | `next.config.ts`, `src/app/sitemap.ts`, `src/app/{horlogerie,informatique}/**` (supprimés), `src/components/common/*` (15 supprimés), `src/lib/{site,product-helpers,product-metadata,types/index}.ts`, `src/utils/constants.ts`, `src/app/globals.css`, `public/*.svg`, `README.md`, `.env.example` |
 | 2026-12-20 | **Refonte Ssaea, étape 5 (2/3)** : pages Mentions légales, Conditions de vente (sommaire, rétractation, encadré officiel de garantie, formulaire type), Confidentialité (données, durées, prestataires, stockage navigateur, droits) et Livraison et retours ; informations manquantes centralisées et signalées « à compléter » ; lien vers la page depuis la fiche produit | `src/app/(site)/{mentions-legales,conditions-de-vente,confidentialite,livraison-et-retours}/page.tsx`, `src/components/site/Legal.tsx`, `src/lib/infos-legales.ts`, `src/app/(site)/produit/[id]/page.tsx` |
 | 2026-12-20 | **Refonte Ssaea, étape 5 (1/3)** : colonne `products.caracteristiques` + saisie dans l'admin (ajout, ordre, lignes habituelles) + volet « Caractéristiques » de la fiche ; libellés de catégories et titres de l'admin au nom de Ssæa Paris ; demande de commande de test créée puis supprimée en production (avec accord) | `supabase/migrations/20261220120000_caracteristiques.sql`, `src/components/admin/{ProductForm,ProductTable,AdminIcon}.tsx`, `src/app/admin/{layout.tsx,login/page.tsx}`, `src/app/api/admin/products/route.ts`, `src/app/(site)/produit/[id]/page.tsx`, `src/lib/{boutique.ts,types/index.ts}`, `src/styles/admin.css` |
 | 2026-12-19 | **Refonte Ssaea, étape 4** : page Création (vraies pièces en stock autour d'une montre, flottaison légère coupée si moins d'animations), configurateur 3D sur `/creation/configurateur` aux couleurs Ssæa, page Services (8 cartes reliées au formulaire de devis), nouvelle page Contact (contacts de l'admin, formulaire vers Messages), ancienne page contact supprimée, lien admin du configurateur mis à jour | `src/app/(site)/{creation,services,contact}/**`, `src/components/site/{DevisAtelier,FormulaireContact}.tsx`, `src/components/configurateur/Configurateur.tsx`, `src/lib/{catalogue,contacts}.ts`, `src/app/globals.css`, `src/components/admin/QuoteRequestTable.tsx`, `src/app/contact/*` (supprimé) |

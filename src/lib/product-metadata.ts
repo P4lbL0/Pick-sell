@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { Product } from '@/lib/types'
 import { formatPrice } from '@/utils/constants'
 import { resume } from '@/lib/texte'
+import { lienProduit } from '@/lib/boutique'
 
 /** Titre, description et photo de partage (WhatsApp, Instagram, Google) d'une fiche produit ; `adresse` remplace l'URL canonique par défaut. */
 export function productMetadata(product: Product | null, marque: string, adresse?: string): Metadata {
@@ -10,7 +11,7 @@ export function productMetadata(product: Product | null, marque: string, adresse
   const title = `${product.title.trim()} — ${formatPrice(product.price)} | ${marque}`
   const description = resume(product.short_description || product.long_description) || product.title
   const image = product.image_url?.trim()
-  const url = adresse ?? `/${product.universe}/products/${product.id}`
+  const url = adresse ?? lienProduit(product.id)
 
   return {
     title,

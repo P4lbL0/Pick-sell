@@ -54,20 +54,6 @@ export interface ServiceQuote {
   updated_at: string
 }
 
-export interface ProductDetail extends Product {
-  detailedDescription: string
-  reviews: Review[]
-}
-
-export interface Review {
-  id: string
-  rating: number
-  text: string
-  author: string
-  source: 'vinted' | 'leboncoin' | 'internal'
-  imageUrl?: string
-}
-
 export interface Service {
   id: string
   title: string
